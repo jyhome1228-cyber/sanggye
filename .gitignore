@@ -1,0 +1,7 @@
+# Local Firebase web configuration
+assets/js/firebase-config.js
+
+# Local environment and generated files
+.env
+.env.*
+.DS_Store
