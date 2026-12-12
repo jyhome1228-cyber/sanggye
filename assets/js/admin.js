@@ -1,7 +1,8 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+let firebaseConfig = null;
+try { ({ firebaseConfig } = await import("./firebase-config.js")); } catch { /* Local/private config is not present yet. */ }
 
 const loginPanel=document.querySelector("#login-panel");
 const dashboard=document.querySelector("#dashboard");
