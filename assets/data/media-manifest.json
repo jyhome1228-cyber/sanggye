@@ -1,0 +1,61 @@
+{
+  "note": "All media entries are pending approved original assets. Do not treat CSS illustrations or generated mockups as authentic historical records or final product photography.",
+  "assets": [
+    {
+      "id": "home-hero",
+      "path": "assets/images/home-hero.webp",
+      "usage": "Homepage hero",
+      "ratio": "4:5 mobile / 16:9 landscape",
+      "status": "pending",
+      "source": "Approved brand art direction or commissioned photo"
+    },
+    {
+      "id": "founding-archive",
+      "path": "assets/images/founding-archive.webp",
+      "usage": "1977 origin story",
+      "ratio": "4:3",
+      "status": "pending",
+      "source": "Authentic historical photo; confirm date and context"
+    },
+    {
+      "id": "factory-process",
+      "path": "assets/images/factory-process.webp",
+      "usage": "Manufacturing and heritage",
+      "ratio": "3:2",
+      "status": "pending",
+      "source": "Current factory photography"
+    },
+    {
+      "id": "product-main",
+      "path": "assets/images/product-main.webp",
+      "usage": "Product catalog and detail",
+      "ratio": "1:1",
+      "status": "pending",
+      "source": "Final approved product packshot"
+    },
+    {
+      "id": "product-lifestyle",
+      "path": "assets/images/product-lifestyle.webp",
+      "usage": "Lifestyle and gift editorial",
+      "ratio": "4:5",
+      "status": "pending",
+      "source": "Approved product lifestyle photography"
+    },
+    {
+      "id": "brand-film-poster",
+      "path": "assets/images/brand-film-poster.webp",
+      "usage": "Homepage brand film poster",
+      "ratio": "16:9",
+      "status": "pending",
+      "source": "Final brand film still"
+    },
+    {
+      "id": "brand-film",
+      "path": "assets/video/brand-film.mp4",
+      "usage": "Homepage brand film",
+      "ratio": "16:9",
+      "status": "pending",
+      "source": "Approved 30–45 second brand film"
+    }
+  ]
+}
