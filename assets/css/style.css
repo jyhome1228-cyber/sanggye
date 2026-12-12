@@ -372,3 +372,16 @@ h1, h2, h3 { text-wrap: balance; }
  .shop-hero { min-height: 350px; padding: 76px var(--page-gutter); }.shop-mark { right: 7%; bottom: 8%; font-size: 76px; }.shop-contact { align-items: flex-start; flex-direction: column; padding: 42px var(--page-gutter); gap: 18px; }
  .contact-hero { padding: 86px 22px 68px; }.contact-hero h1 { font-size: 38px; }.contact-list { padding: 30px 0 70px; }.contact-list article { grid-template-columns: 34px 1fr; gap: 12px; }.contact-list article b { grid-column: 2; }.contact-note { padding: 78px 20px 90px; }
 }
+/* S10 — brand film and image presentation */
+.brand-film-section { width: min(calc(100% - var(--page-gutter) * 2), 1288px); margin: auto; padding: clamp(90px, 11vw, 145px) 0; }
+.film-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
+.film-heading h2 { margin: 0; color: var(--brand-green); font-size: clamp(30px, 3.8vw, 46px); line-height: 1.35; font-weight: 600; letter-spacing: -.06em; }
+.film-heading > p { max-width: 390px; margin: 0 0 4px; color: #62645d; font-size: 13px; line-height: 1.9; }
+.film-poster { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(260px, 48vw, 590px); overflow: hidden; background: #294b38; color: white; isolation: isolate; }
+.film-poster::before { position: absolute; top: -28%; right: -4%; width: 60%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; content: ""; }
+.film-poster::after { position: absolute; top: -12%; right: 8%; width: 38%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; content: ""; }
+.film-poster-mark { position: relative; z-index: 2; color: rgba(245,244,233,.92); font-size: clamp(100px, 22vw, 260px); line-height: 1; font-weight: 600; letter-spacing: -.12em; }
+.film-poster-caption { position: absolute; right: 24px; bottom: 22px; left: 24px; z-index: 2; display: flex; justify-content: space-between; gap: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.35); color: #dce3d7; font-size: 9px; letter-spacing: .13em; }
+@media (max-width: 760px) {
+ .brand-film-section { padding: 82px 0; }.film-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 26px; }.film-heading > p { max-width: 100%; }.film-poster { min-height: 260px; }.film-poster-caption { right: 14px; bottom: 14px; left: 14px; font-size: 8px; }
+}
