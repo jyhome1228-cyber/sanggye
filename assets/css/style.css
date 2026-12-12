@@ -351,3 +351,24 @@ h1, h2, h3 { text-wrap: balance; }
  .archive-collections { padding: 82px var(--page-gutter); }.archive-collection-grid { grid-template-columns: 1fr; gap: 32px; }.collection-art { min-height: 250px; }
  .archive-principles { padding: 90px 22px; }.archive-design { grid-template-columns: 1fr; gap: 28px; padding: 82px 0; }.design-placeholder { min-height: 240px; }.archive-journal { padding: 82px 20px 90px; }
 }
+/* S09 — shop and contact */
+.shop-hero { position: relative; min-height: 430px; padding: clamp(80px, 10vw, 130px) var(--page-gutter); overflow: hidden; background: var(--brand-ivory); }
+.shop-hero h1, .contact-hero h1 { margin: 0 0 20px; color: var(--brand-green); font-size: clamp(40px, 5vw, 64px); line-height: 1.2; font-weight: 600; letter-spacing: -.065em; }
+.shop-hero > p:last-of-type, .contact-hero > p:last-child { color: #62645d; font-size: 14px; line-height: 1.9; }
+.shop-mark { position: absolute; right: 9%; bottom: 7%; color: rgba(36,69,52,.12); font-size: clamp(70px, 13vw, 170px); font-weight: 700; letter-spacing: -.1em; line-height: .8; }
+.shop-mark span { display: block; margin-top: 10px; font-size: 11px; letter-spacing: .2em; text-align: right; }
+.shop-status { width: min(calc(100% - var(--page-gutter) * 2), 850px); margin: auto; padding: clamp(90px, 11vw, 140px) 0; text-align: center; }
+.shop-status h2 { margin: 0 0 18px; color: var(--brand-green); font-size: clamp(28px, 3.6vw, 42px); font-weight: 600; }
+.shop-status > p:not(.eyebrow) { max-width: 620px; margin: 0 auto; color: #62645d; font-size: 14px; line-height: 2; }
+.shop-status-line { display: inline-flex; align-items: center; gap: 9px; margin-top: 30px; padding: 10px 14px; background: #f4f3ee; color: #65675f; font-size: 11px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #9b9b86; }
+.shop-contact { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 54px max(var(--page-gutter), calc((100% - 1100px)/2)); background: #f7f6f2; }
+.shop-contact h2 { margin: 0 0 10px; color: var(--brand-green); font-size: 26px; font-weight: 600; }.shop-contact p:last-child { margin: 0; color: var(--brand-muted); font-size: 13px; }.shop-contact-link { flex: 0 0 auto; padding: 13px 0; border-bottom: 1px solid var(--brand-green); color: var(--brand-green); font-size: 12px; font-weight: 600; }
+.contact-hero { padding: clamp(90px, 12vw, 155px) var(--page-gutter) 90px; background: var(--brand-ivory); text-align: center; }.contact-hero > p:last-child { margin-bottom: 0; }
+.contact-list { width: min(calc(100% - var(--page-gutter) * 2), 1050px); margin: auto; padding: 50px 0 90px; }.contact-list article { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--brand-line); }.contact-list article > span { color: var(--brand-green-soft); font-size: 12px; letter-spacing: .1em; }.contact-list h2 { margin: 0 0 6px; color: var(--brand-green); font-size: 20px; font-weight: 600; }.contact-list p { margin: 0; color: var(--brand-muted); font-size: 13px; }.contact-list b { color: #88877f; font-size: 11px; font-weight: 500; }
+.contact-note { padding: 90px 24px 110px; background: #f7f6f2; text-align: center; }.contact-note h2 { margin: 0 0 16px; color: var(--brand-green); font-size: clamp(28px, 4vw, 42px); line-height: 1.4; font-weight: 600; }.contact-note > p:not(.eyebrow) { max-width: 580px; margin: auto; color: #62645d; font-size: 13px; line-height: 1.9; }
+.detail-button:not(.is-disabled) { background: var(--brand-green); color: white; }.detail-button.is-disabled { cursor: default; }
+@media (max-width: 760px) {
+ .shop-hero { min-height: 350px; padding: 76px var(--page-gutter); }.shop-mark { right: 7%; bottom: 8%; font-size: 76px; }.shop-contact { align-items: flex-start; flex-direction: column; padding: 42px var(--page-gutter); gap: 18px; }
+ .contact-hero { padding: 86px 22px 68px; }.contact-hero h1 { font-size: 38px; }.contact-list { padding: 30px 0 70px; }.contact-list article { grid-template-columns: 34px 1fr; gap: 12px; }.contact-list article b { grid-column: 2; }.contact-note { padding: 78px 20px 90px; }
+}
