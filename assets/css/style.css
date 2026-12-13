@@ -865,3 +865,23 @@ body { color:var(--brand-ink); background:#fff; }
  .collection-bottom { text-align:left; }
 }
 @media(prefers-reduced-motion:reduce) { .collection-picture img { transition:none; } }
+
+/* R06 — restrained heritage repeat pattern */
+.brand-home .brand-pattern-closing { position:relative; padding-top:0; }
+.brand-pattern-strip { width:100%; height:clamp(70px,9vw,115px); margin-bottom:clamp(40px,5vw,72px); background:var(--brand-ivory) url("../images/sanggye-pattern.svg") repeat center; background-size:240px 160px; }
+.collection-gift-inner .gift-pattern-panel { position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; margin:0; padding:24px; aspect-ratio:4/3; background:var(--brand-ivory) url("../images/sanggye-pattern.svg") repeat center; background-size:240px 160px; }
+.gift-pattern-emblem { display:grid; place-items:center; background:var(--brand-ivory); padding:24px 32px; }
+.collection-gift-inner .gift-pattern-emblem img { width:auto; height:clamp(95px,12vw,160px); }
+.gift-pattern-panel figcaption { padding:5px 10px; background:var(--brand-ivory); color:var(--brand-green); font-size:11px; text-align:center; }
+.brand-pattern-archive { width:var(--layout-width); display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(28px,6vw,84px); margin:auto; padding-block:var(--section-space); }
+.pattern-archive-copy h2 { color:var(--brand-green); font-size:clamp(26px,2.6vw,36px); font-weight:500; line-height:1.4; margin:0 0 20px; }
+.pattern-archive-copy p:not(.eyebrow) { max-width:480px; line-height:1.9; }
+.pattern-archive-sample { margin:0; }
+.pattern-swatch { aspect-ratio:3/2; background:var(--brand-kraft) url("../images/sanggye-pattern.svg") repeat center; background-size:240px 160px; }
+.pattern-archive-sample figcaption { font-size:11px; padding-top:10px; color:var(--brand-ink); }
+@media(max-width:760px) {
+ .brand-pattern-strip { background-size:180px 120px; }
+ .brand-pattern-archive { grid-template-columns:1fr; gap:24px; }
+ .collection-gift-inner .gift-pattern-panel { max-height:none; padding:20px; background-size:180px 120px; }
+ .pattern-swatch { background-size:180px 120px; }
+}
