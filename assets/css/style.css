@@ -536,3 +536,21 @@ main p { word-break: keep-all; overflow-wrap: anywhere; }
  .hero-cta { margin-top:22px; }
 }
 @media(prefers-reduced-motion:reduce) { .hero-slide.is-entering { animation:none; } }
+
+/* D05 — single-color brand illustration system */
+.motif-visual { position:relative; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:20px; background:var(--brand-ivory); color:var(--brand-green); overflow:hidden; padding:36px 24px 52px; }
+.motif-visual::before,.motif-visual::after { content:none; display:none; }
+.motif-visual img { display:block; width:min(62%,320px); height:auto; max-height:240px; object-fit:contain; flex:0 1 auto; }
+.motif-visual > span:last-child { position:absolute; inset:auto 20px 18px; text-align:center; color:var(--brand-green); font-size:10px; letter-spacing:.06em; }
+.story-hero-art.motif-visual { min-height:clamp(350px,37vw,560px); }
+.story-visual-field.motif-visual,.story-paper-art.motif-visual { min-height:340px; }
+.archive-image-paper.motif-visual,.collection-values.motif-visual { background:#e9eee5; }
+.collection-design.motif-visual { background:#fff; border:1px solid var(--brand-line); }
+.collection-design.motif-visual img { width:auto; height:180px; max-width:65%; }
+.collection-journal.motif-visual,.everyday-visual.motif-visual { background:#f7f8f5; }
+.archive-image.motif-visual { min-height:280px; }
+@media(max-width:760px){
+ .story-hero-art.motif-visual,.story-visual-field.motif-visual,.story-paper-art.motif-visual,.archive-image.motif-visual,.collection-art.motif-visual { min-height:230px; }
+ .motif-visual img { max-height:155px; width:min(65%,220px); }
+ .collection-design.motif-visual img { width:auto;height:130px; }
+}
