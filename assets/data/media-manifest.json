@@ -1,61 +1,101 @@
 {
-  "note": "All media entries are pending approved original assets. Do not treat CSS illustrations or generated mockups as authentic historical records or final product photography.",
+  "note": "Published web graphics are listed separately from pending original photography. Illustrations and motifs are not archival photographs or final product images. Pending paths are planning references and must not be loaded by public pages before files exist.",
   "assets": [
     {
-      "id": "home-hero",
-      "path": "assets/images/home-hero.webp",
-      "usage": "Homepage hero",
-      "ratio": "4:5 mobile / 16:9 landscape",
-      "status": "pending",
-      "source": "Approved brand art direction or commissioned photo"
+      "id": "brand-logo",
+      "path": "assets/images/logo.svg",
+      "usage": "Header, footer, brand identity and collection artwork",
+      "status": "provided-original",
+      "source": "User-supplied original SVG; preserve artwork and proportions"
     },
     {
+      "id": "founding-illustration",
+      "path": "assets/images/sanggye-origin-illustration.svg",
+      "usage": "Founding story on home, story, archive and product introduction",
+      "ratio": "3:2",
+      "status": "published-illustration",
+      "source": "Website illustration based on the founding story; not a historical photograph"
+    },
+    {
+      "id": "motif-bus",
+      "path": "assets/images/motif-bus.svg",
+      "usage": "Website graphic motif",
+      "status": "available-graphic",
+      "source": "Illustrative bus motif"
+    },
+    {
+      "id": "motif-cabbage",
+      "path": "assets/images/motif-cabbage.svg",
+      "usage": "Website graphic motif",
+      "status": "available-graphic",
+      "source": "Illustrative cabbage motif"
+    },
+    {
+      "id": "motif-paper",
+      "path": "assets/images/motif-paper.svg",
+      "usage": "Everyday collection and website graphics",
+      "status": "published-graphic",
+      "source": "Illustrative tissue-roll motif; not a product photograph"
+    },
+    {
+      "id": "motif-clover",
+      "path": "assets/images/motif-clover.svg",
+      "usage": "Supplementary decorative website graphic",
+      "status": "published-graphic",
+      "source": "Supplementary clover motif"
+    },
+    {
+      "id": "brand-pattern",
+      "path": "assets/images/sanggye-pattern.svg",
+      "usage": "Collection panels, brand records and closing strip",
+      "ratio": "3:2 repeat tile",
+      "status": "published-graphic",
+      "source": "Website pattern made from illustrative motifs; not final packaging artwork"
+    },
+    {
+      "id": "share-cover",
+      "path": "assets/images/share-cover.png",
+      "usage": "Open Graph and Twitter shared-link image",
+      "ratio": "1200:630",
+      "status": "published-graphic",
+      "source": "Original logo and public brand copy"
+    }
+  ],
+  "pending_assets": [
+    {
       "id": "founding-archive",
-      "path": "assets/images/founding-archive.webp",
-      "usage": "1977 origin story",
-      "ratio": "4:3",
-      "status": "pending",
-      "source": "Authentic historical photo; confirm date and context"
+      "suggested_path": "assets/images/founding-archive.webp",
+      "usage": "Verified founding archive",
+      "status": "awaiting-original",
+      "requirement": "Authentic historical image with confirmed date and context"
     },
     {
       "id": "factory-process",
-      "path": "assets/images/factory-process.webp",
-      "usage": "Manufacturing and heritage",
-      "ratio": "3:2",
-      "status": "pending",
-      "source": "Current factory photography"
+      "suggested_path": "assets/images/factory-process.webp",
+      "usage": "Current manufacturing story",
+      "status": "awaiting-original",
+      "requirement": "Approved current factory photography"
     },
     {
       "id": "product-main",
-      "path": "assets/images/product-main.webp",
-      "usage": "Product catalog and detail",
-      "ratio": "1:1",
-      "status": "pending",
-      "source": "Final approved product packshot"
+      "suggested_path": "assets/images/product-main.webp",
+      "usage": "Product collection and introduction",
+      "status": "awaiting-original",
+      "requirement": "Final product and package photography with verified proportions"
     },
     {
       "id": "product-lifestyle",
-      "path": "assets/images/product-lifestyle.webp",
-      "usage": "Lifestyle and gift editorial",
-      "ratio": "4:5",
-      "status": "pending",
-      "source": "Approved product lifestyle photography"
-    },
-    {
-      "id": "brand-film-poster",
-      "path": "assets/images/brand-film-poster.webp",
-      "usage": "Homepage brand film poster",
-      "ratio": "16:9",
-      "status": "pending",
-      "source": "Final brand film still"
+      "suggested_path": "assets/images/product-lifestyle.webp",
+      "usage": "Everyday and gift content",
+      "status": "awaiting-original",
+      "requirement": "Photography using final products and confirmed package contents"
     },
     {
       "id": "brand-film",
-      "path": "assets/video/brand-film.mp4",
-      "usage": "Homepage brand film",
-      "ratio": "16:9",
-      "status": "pending",
-      "source": "Approved 30–45 second brand film"
+      "suggested_path": "assets/video/brand-film.mp4",
+      "usage": "Future brand film section; not currently displayed",
+      "status": "not-displayed",
+      "requirement": "Final video, poster, captions and playback controls before adding the section"
     }
   ]
 }

@@ -1,40 +1,38 @@
-# S10 — Image and Brand Film Asset Guide
+# 이미지와 영상 자료 안내
 
-## Production principle
-Use authentic, approved brand materials wherever possible. Never present a generated illustration or recreated scene as an actual 1977 archival photograph. Label any conceptual reconstruction clearly.
+## 현재 사용하는 자료
 
-## Required image assets
-| Asset | Recommended ratio | Production note |
-|---|---:|---|
-| Homepage hero | 16:9 desktop / 4:5 mobile | Main visual should carry the brand story without excessive copy |
-| Founding archive | 4:3 | Authentic historical image only; verify date and context |
-| Factory/process | 3:2 | Current manufacturing environment, clean documentary style |
-| Product packshot | 1:1 | Final approved package and exact product proportions |
-| Product lifestyle | 4:5 | Contemporary daily-life or gift setting |
-| Brand film poster | 16:9 | Select a frame from the approved film |
+| 자료 | 위치 | 구분 |
+| --- | --- | --- |
+| 원본 로고 | `assets/images/logo.svg` | 제공받은 로고 원본 |
+| 창업 이야기 삽화 | `assets/images/sanggye-origin-illustration.svg` | 실제 사진이 아닌 일러스트 |
+| 버스·배추·종이·클로버 모티프 | `assets/images/motif-*.svg` | 웹 화면용 그래픽 |
+| 반복 패턴 | `assets/images/sanggye-pattern.svg` | 웹 화면용 그래픽, 실제 패키지 사진 아님 |
+| 링크 공유 이미지 | `assets/images/share-cover.png` | 공개 로고·브랜드 문구를 사용하는 1200×630 이미지 |
 
-## Brand film outline (30–45 seconds)
-1. Opening: a restrained title card, “1977 · 상계동”.
-2. Beginning: verified archival photographs or clearly labelled visual reconstruction.
-3. Principle: customer-first, honesty and trust.
-4. Today: current manufacturing and final product shots.
-5. Closing: approved logo and “1977년의 진심을, 2027년의 일상에.”
+개별 파일 상태는 `assets/data/media-manifest.json`을 참고합니다. 현재 사용하는 자료와 앞으로 필요한 자료를 구분하며, 예정 경로는 실제 이미지로 불러오지 않습니다.
 
-## Image handling
-- Prefer WebP for web delivery; retain original masters separately.
-- Provide meaningful alt text for informative images; use empty alt for decorative images.
-- Do not crop logos, package labels or legally required product information.
-- Prepare responsive crops for desktop and mobile.
-- Keep image color grading natural; avoid excessive yellowing or artificial film effects.
-- Compress assets while retaining readable package details.
+## 앞으로 교체·추가할 자료
 
-## Approval checklist
-- [ ] Confirm each archival image's date, people and location.
-- [ ] Confirm final logo artwork and clear space.
-- [ ] Confirm exact product package and specifications.
-- [ ] Approve product photography and lifestyle scenes.
-- [ ] Approve final film edit, music rights and poster frame.
-- [ ] Replace temporary CSS illustrations only after original assets are approved.
+| 자료 | 배치 기준 | 준비할 내용 |
+| --- | --- | --- |
+| 창업 기록 사진 | 원본 비율 우선 | 실제 사진의 연도·장소·설명 확인 |
+| 현재 제조 현장 | 가로 3:2 권장 | 현재 공정과 현장을 설명할 수 있는 사진 |
+| 제품 대표 사진 | 1:1 영역, 제품은 자르지 않음 | 확정 제품·패키지의 실제 비율과 표시사항 |
+| 제품 사용·선물 이미지 | 가로·세로 구도 준비 | 실제 제품과 확인된 패키지 구성 |
+| 브랜드 필름 및 포스터 | 영상 원본 비율 유지 | 확정된 영상, 자막, 대표 이미지 |
 
-## Current state
-The homepage now contains a brand-film poster placeholder. No final image, archival photograph, product packshot or video has been uploaded yet.
+현재 홈페이지에는 영상 영역이나 영상 재생 버튼이 없습니다. 브랜드 필름이 준비되면 실제 재생과 자막, 재생 제어를 확인한 뒤 추가합니다.
+
+## 제작·업데이트 기준
+
+- 로고의 원형과 비율을 유지합니다.
+- 일러스트나 재현 이미지를 실제 1977년 기록 사진으로 표현하지 않습니다.
+- 역사 사진에는 확인된 연도·장소를 적고, 설명이 불명확한 사진은 추정 사실을 단정하지 않습니다.
+- 제품 사진의 패키지 표시와 필수 정보가 잘리지 않게 합니다.
+- 큰 사진은 웹에서 읽기 쉬운 크기로 압축하고 원본은 별도로 보관합니다.
+- 실제 사진이 들어오면 관련 `alt`, 캡션, 준비 중 문구를 함께 수정합니다.
+- 장식 이미지는 빈 `alt`를 사용하고 내용 전달용 이미지는 구체적으로 설명합니다.
+- 영상은 음악·이미지 사용 범위가 확인된 최종본을 사용합니다.
+
+현재 확정 제품 사진과 실제 판매처 연결은 아직 준비되지 않았습니다. 문의는 태평제지 공식 전화·이메일 및 외부 문의 안내 페이지를 사용하며, 이 사이트의 자체 접수 기능은 없습니다. 사진이나 영상이 바뀌더라도 확인되지 않은 성능, 인증, 가격, 판매 상태를 새로 추가하지 않습니다.

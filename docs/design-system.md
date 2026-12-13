@@ -1,47 +1,73 @@
-# S03 — Visual Design System
+# 웹 디자인 기준
 
-## Design direction
-Modern Heritage: reinterpret the brand's real founding history in a contemporary, restrained visual language. Avoid nostalgic decoration for its own sake.
+## 방향
 
-## Brand palette
-Primary green #164130 is extracted from the supplied SVG logo. Other palette values are proposed web colors.
+브랜드가 시작된 장소와 제조의 마음을 현재의 일상에 연결합니다. 차분한 녹색, 종이의 느낌을 전하는 밝은 배경, 짧고 분명한 문장을 사용합니다. 창업 이야기가 사이트 전체에서 반복되지 않도록 각 페이지의 역할을 구분합니다.
 
-| Token | Value | Role |
-|---|---|---|
-| Sanggye Green | #164130 | Primary brand color, key sections |
-| Green Soft | #6F8874 | Hover and secondary emphasis |
-| Archive Ivory | #F4F0E6 | Heritage/editorial backgrounds |
-| Paper White | #FFFFFF | Main page background |
-| Heritage Ink | #222320 | Main typography |
-| Muted | #77766F | Supporting text |
-| Line | #E5E3DC | Dividers and borders |
+화면 구현의 기준은 `assets/css/style.css`입니다. 글자 크기·여백·헤더 높이 등 수치는 공통 CSS 변수와 반응형 규칙에서 관리합니다. 아래는 현재 적용된 기준입니다.
 
-## Typography
-- Primary family: Pretendard.
-- Body: 15px desktop baseline, 14–15px mobile; line-height 1.8–1.95.
-- Display headings: responsive clamp sizing, semibold rather than black.
-- Tracking: approximately -3% for Korean text; uppercase English labels use expanded tracking.
-- Keep paragraphs short and editorially composed.
+| 항목 | PC·태블릿 | 모바일(760px 이하) |
+| --- | --- | --- |
+| 본문 최대 폭 | 1440px | 화면 폭에 맞춤 |
+| 좌우 여백 | `clamp(24px, 4vw, 64px)` | 20px |
+| 기본 헤더 높이 | 100px | 76px |
+| 본문 | 15px, 줄간격 1.8, 자간 -0.03em | 동일 |
+| 기본 h1 | 최대 42px | 30px |
+| 기본 h2 | 최대 34px | 26px |
+| 구간 여백 | `clamp(60px, 6vw, 88px)` | 56px |
 
-## Layout
-- Maximum content width: 1440px.
-- Page gutter: responsive, approximately 5vw desktop and 22px mobile.
-- Sticky header: 76px desktop / 64px mobile.
-- Editorial whitespace; avoid excessive cards, rounded containers, gradients and oversized type.
+개별 제목에는 문맥에 맞는 크기를 사용하며, 자바스크립트가 없는 모바일 환경에서는 메뉴를 드러내기 위해 헤더가 더 높아질 수 있습니다.
 
-## Image direction
-- Prefer verified brand archive photographs and approved product photography.
-- Combine archival monochrome material with contemporary, clean product images.
-- Do not fabricate historical evidence or present generated imagery as authentic archive material.
-- Preserve original product proportions, package artwork and logo clear space.
-- Standardize crops by section; do not crop logos or required product information.
+## 색상과 로고
 
-## Interaction and accessibility
-- Minimal underline-based navigation hover.
-- Visible keyboard focus.
-- Mobile navigation exposes aria-expanded state.
-- Respect prefers-reduced-motion.
-- Ensure readable contrast and descriptive alt text.
+원본 로고의 녹색은 `#164130`입니다. 원본은 `assets/images/logo.svg`에 보관하며 형태와 비율을 유지합니다. 아이보리와 크라프트 계열은 웹 화면을 위한 보조색입니다.
 
-## Approval notes
-The supplied original logo is stored at assets/images/logo.svg. Secondary web colors, product specifications and authentic archive images remain subject to approval.
+| CSS 변수 | 역할 |
+| --- | --- |
+| `--brand-green` | 로고와 주요 제목, 강조 영역 |
+| `--brand-ivory` | 이야기와 배경 영역 |
+| `--brand-kraft` | 선물·패턴 배경 |
+| `--brand-ink` | 본문 |
+| `--brand-muted` | 보조 안내 |
+| `--brand-line` | 구분선 |
+
+색만으로 현재 메뉴나 상태를 구분하지 않습니다. 현재 메뉴는 밑줄과 `aria-current`를 함께 사용하고, 출시 상태는 읽을 수 있는 문장으로 안내합니다.
+
+## 글꼴과 문장
+
+- 기본 글꼴은 Pretendard, 본문 자간은 약 `-0.03em`입니다.
+- 본문은 읽기 쉬운 크기와 충분한 줄간격을 유지합니다.
+- 제목은 과도하게 키우지 않고 굵기와 여백으로 위계를 만듭니다.
+- 한글은 단어가 중간에 잘리지 않도록 하되 긴 주소나 단어 때문에 가로 넘침이 생기지 않게 합니다.
+- 영문 라벨과 장식 문구는 내용을 찾는 데 필요한 만큼만 사용합니다.
+- 창업 사실, 현재 소개, 준비 중인 내용은 시제가 구분되도록 씁니다.
+
+## 레이아웃
+
+- 본문 최대 폭은 1440px입니다.
+- 헤더, 본문, 푸터의 좌우 기준선을 일치시킵니다.
+- 화면 폭에 따른 여백은 `--page-gutter`, 구간 여백은 `--section-space`를 기준으로 사용합니다.
+- 고정 헤더의 실제 높이는 `--header-height`와 일치시켜 앵커 이동 시 제목이 가려지지 않게 합니다.
+- 모바일 메뉴의 기준 폭은 공통 CSS와 JavaScript를 함께 수정합니다.
+- 작은 화면에서도 이미지 비율, 버튼 높이, 문장 간격을 유지합니다.
+
+## 이미지
+
+확정된 제품 사진과 확인 가능한 브랜드 기록을 우선 사용합니다. 현재의 창업 일러스트는 창업 이야기를 해석한 삽화로 안내하고 실제 역사 사진으로 소개하지 않습니다. 제품 모티프나 로고를 실제 제품 사진으로 설명하지 않습니다.
+
+로고는 자르지 않고, 제품 사진도 필요한 표시와 패키지 비율이 유지되도록 배치합니다. 반복해서 쓰는 장식 이미지는 빈 `alt`로 처리하고, 내용 전달이 필요한 이미지는 구체적인 대체 설명을 사용합니다.
+
+## 동작
+
+- 링크와 버튼에는 키보드 초점이 보이도록 합니다.
+- 모바일 메뉴 열림 상태는 `aria-expanded`와 일치시킵니다.
+- 메뉴를 닫거나 배너를 바꾼 뒤 초점이 숨겨진 영역에 남지 않게 합니다.
+- 배너는 수동 이동·일시정지 제어를 제공합니다.
+- 동작 감소 설정에서는 불필요한 애니메이션과 자동 전환을 줄입니다.
+- 자바스크립트 없이도 주요 안내와 메뉴를 찾을 수 있어야 합니다.
+
+## 콘텐츠 상태
+
+제품 사진·사양·가격과 실제 구매처는 확정 후 연결합니다. 문의 페이지는 태평제지 공식 전화·이메일과 외부 문의 안내로 연결하며, 자체 문의 폼이나 관리자 데이터 연동은 제공하지 않습니다. 회사·연락처의 확인 출처는 `docs/website-maintenance.md`에 기록합니다.
+
+공개 페이지에는 작업 단계나 내부 관리 용어 대신 방문자가 확인할 수 있는 정보를 씁니다. 준비 중 안내는 필요한 위치에 짧게 두고 다른 콘텐츠로 이동할 수 있는 링크를 함께 제공합니다.
