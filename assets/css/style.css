@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  /* Brand palette: provisional until approved BI files are supplied. */
-  --brand-green: #244534;
+  /* Primary green sourced from supplied original SVG; secondary colors are web design proposals. */
+  --brand-green: #164130;
   --brand-green-soft: #6f8874;
   --brand-ivory: #f4f0e6;
   --brand-paper: #ffffff;
@@ -338,7 +338,7 @@ h1, h2, h3 { text-wrap: balance; }
 .archive-collections { padding: clamp(90px, 11vw, 145px) var(--page-gutter); background: #f7f6f2; }.archive-collections > .archive-section-heading, .archive-collection-grid { width: min(100%, 1200px); margin-right: auto; margin-left: auto; }
 .archive-collection-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 48px 24px; }.archive-collection { display: block; }.collection-art { position: relative; display: flex; align-items: flex-end; min-height: 300px; padding: 20px; overflow: hidden; }.collection-art > span { position: relative; z-index: 2; color: white; font-size: 9px; letter-spacing: .14em; }
 .collection-origin { background: linear-gradient(150deg,#d6ddcf 0 42%,#8e9f80 43% 65%,#536d53 66%); }.collection-origin::before { position: absolute; top: 16%; left: 18%; width: 90px; height: 90px; border-radius: 50%; background: #ede7d6; content: ""; }
-.collection-values { background: #294b38; }.collection-values::before { position: absolute; top: 18%; left: 12%; color: rgba(255,255,255,.12); content: "HONESTY"; font-size: clamp(42px,6vw,76px); font-weight: 700; letter-spacing: -.08em; }.collection-design { background: #e5e2d7; }.collection-design::before { position: absolute; top: 20%; left: 12%; color: #244534; content: "1977"; font-size: clamp(72px,9vw,120px); font-weight: 700; letter-spacing: -.1em; }.collection-design > span { color: #244534; }.collection-journal { background: #8e9e8a; }.collection-journal::before { position: absolute; top: 20%; left: 15%; width: 68%; height: 55%; border: 1px solid rgba(255,255,255,.5); content: ""; }
+.collection-values { background: #164130; }.collection-values::before { position: absolute; top: 18%; left: 12%; color: rgba(255,255,255,.12); content: "HONESTY"; font-size: clamp(42px,6vw,76px); font-weight: 700; letter-spacing: -.08em; }.collection-design { background: #e5e2d7; }.collection-design::before { position: absolute; top: 20%; left: 12%; color: #164130; content: "1977"; font-size: clamp(72px,9vw,120px); font-weight: 700; letter-spacing: -.1em; }.collection-design > span { color: #164130; }.collection-journal { background: #8e9e8a; }.collection-journal::before { position: absolute; top: 20%; left: 15%; width: 68%; height: 55%; border: 1px solid rgba(255,255,255,.5); content: ""; }
 .collection-meta { padding: 17px 0 0; border-bottom: 1px solid var(--brand-line); }.collection-meta > span { color: var(--brand-muted); font-size: 9px; letter-spacing: .12em; }.collection-meta h3 { margin: 10px 0 6px; color: var(--brand-green); font-size: 21px; font-weight: 600; }.collection-meta p { margin: 0 0 18px; color: #66675f; font-size: 13px; line-height: 1.8; }
 .archive-principles { padding: clamp(100px, 12vw, 160px) 24px; background: var(--brand-green); color: white; text-align: center; }.archive-principles .eyebrow { color: #c9d3c8; }.archive-principles h2 { margin: 0 0 22px; font-size: clamp(32px, 4.5vw, 54px); line-height: 1.35; font-weight: 500; }.archive-principles > p:last-child { max-width: 600px; margin: auto; color: #d3ddd1; font-size: 14px; line-height: 2; }
 .archive-design { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; width: min(calc(100% - var(--page-gutter) * 2), 1200px); margin: auto; padding: clamp(90px, 11vw, 145px) 0; }.archive-design h2 { margin: 0 0 18px; color: var(--brand-green); font-size: clamp(28px, 3.5vw, 42px); line-height: 1.4; font-weight: 600; }.archive-design > div:first-child > p:last-child { max-width: 450px; color: #62645d; font-size: 14px; line-height: 1.95; }
@@ -355,7 +355,7 @@ h1, h2, h3 { text-wrap: balance; }
 .shop-hero { position: relative; min-height: 430px; padding: clamp(80px, 10vw, 130px) var(--page-gutter); overflow: hidden; background: var(--brand-ivory); }
 .shop-hero h1, .contact-hero h1 { margin: 0 0 20px; color: var(--brand-green); font-size: clamp(40px, 5vw, 64px); line-height: 1.2; font-weight: 600; letter-spacing: -.065em; }
 .shop-hero > p:last-of-type, .contact-hero > p:last-child { color: #62645d; font-size: 14px; line-height: 1.9; }
-.shop-mark { position: absolute; right: 9%; bottom: 7%; color: rgba(36,69,52,.12); font-size: clamp(70px, 13vw, 170px); font-weight: 700; letter-spacing: -.1em; line-height: .8; }
+.shop-mark { position: absolute; right: 9%; bottom: 7%; color: rgba(22,65,48,.12); font-size: clamp(70px, 13vw, 170px); font-weight: 700; letter-spacing: -.1em; line-height: .8; }
 .shop-mark span { display: block; margin-top: 10px; font-size: 11px; letter-spacing: .2em; text-align: right; }
 .shop-status { width: min(calc(100% - var(--page-gutter) * 2), 850px); margin: auto; padding: clamp(90px, 11vw, 140px) 0; text-align: center; }
 .shop-status h2 { margin: 0 0 18px; color: var(--brand-green); font-size: clamp(28px, 3.6vw, 42px); font-weight: 600; }
@@ -377,7 +377,7 @@ h1, h2, h3 { text-wrap: balance; }
 .film-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
 .film-heading h2 { margin: 0; color: var(--brand-green); font-size: clamp(30px, 3.8vw, 46px); line-height: 1.35; font-weight: 600; letter-spacing: -.06em; }
 .film-heading > p { max-width: 390px; margin: 0 0 4px; color: #62645d; font-size: 13px; line-height: 1.9; }
-.film-poster { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(260px, 48vw, 590px); overflow: hidden; background: #294b38; color: white; isolation: isolate; }
+.film-poster { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(260px, 48vw, 590px); overflow: hidden; background: #164130; color: white; isolation: isolate; }
 .film-poster::before { position: absolute; top: -28%; right: -4%; width: 60%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; content: ""; }
 .film-poster::after { position: absolute; top: -12%; right: 8%; width: 38%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; content: ""; }
 .film-poster-mark { position: relative; z-index: 2; color: rgba(245,244,233,.92); font-size: clamp(100px, 22vw, 260px); line-height: 1; font-weight: 600; letter-spacing: -.12em; }
@@ -385,3 +385,8 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 760px) {
  .brand-film-section { padding: 82px 0; }.film-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 26px; }.film-heading > p { max-width: 100%; }.film-poster { min-height: 260px; }.film-poster-caption { right: 14px; bottom: 14px; left: 14px; font-size: 8px; }
 }
+/* Original brand emblem */
+.brand-logo { display:block; width:auto; height:68px; object-fit:contain; flex-shrink:0; }
+.site-header { --header-height:88px; }
+.brand-footer .brand-logo { height:96px; }
+@media(max-width:760px){ .site-header { --header-height:72px; } .brand-logo { height:58px; } .brand-footer .brand-logo { height:82px; } }
