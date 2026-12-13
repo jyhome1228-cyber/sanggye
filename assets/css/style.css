@@ -390,3 +390,68 @@ h1, h2, h3 { text-wrap: balance; }
 .site-header { --header-height:88px; }
 .brand-footer .brand-logo { height:96px; }
 @media(max-width:760px){ .site-header { --header-height:72px; } .brand-logo { height:58px; } .brand-footer .brand-logo { height:82px; } }
+
+/* D01 — unified public-site editorial layout */
+:root {
+  --content-width: 1440px;
+  --page-gutter: clamp(24px, 4vw, 64px);
+  --site-inset: max(var(--page-gutter), calc((100% - var(--content-width)) / 2));
+  --header-height: 88px;
+  --section-space: clamp(64px, 7vw, 108px);
+  --brand-muted: #51594f;
+  --brand-line: #e5e8e3;
+  --brand-surface: #f7f8f5;
+}
+body { font-size: 15px; line-height: 1.75; letter-spacing: -.03em; background: #fff; }
+main, section, article, nav, figure { min-width: 0; }
+main h1, main h2, main h3 { letter-spacing: -.03em; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+main p { word-break: keep-all; overflow-wrap: anywhere; }
+.site-header, .site-footer { padding-inline: var(--site-inset); }
+.site-header { background: #fff; }
+.site-footer { background: var(--brand-surface); }
+.primary-nav a { font-size: 12px; letter-spacing: .035em; }
+.primary-nav a:hover, .primary-nav a[aria-current="page"] { color: var(--brand-green); }
+.eyebrow { font-size: 11px; letter-spacing: .08em; margin-bottom: 16px; }
+:where(.intro-section,.archive-section,.brand-film-section,.story-lead,.story-chapter,.catalog-intro,.catalog-list,.archive-introduction,.archive-timeline,.archive-design,.breadcrumb,.detail-main,.detail-spec,.contact-list,.section-wrap) {
+  width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+  margin-inline: auto;
+}
+.intro-section,.archive-section,.brand-film-section,.story-lead,.story-chapter,.catalog-intro,.catalog-list,.archive-introduction,.archive-timeline,.archive-design,.detail-spec { padding-block: var(--section-space); }
+.product-section,.story-principle,.archive-collections,.shop-contact { padding-inline: var(--site-inset); padding-block: var(--section-space); }
+.product-section > .section-topline,.product-feature,.story-principle > .eyebrow,.story-principle > h2,.principle-grid,.archive-collections > .archive-section-heading,.archive-collection-grid { width: 100%; max-width: var(--content-width); }
+.home-hero,.story-hero,.products-hero,.archive-hero { width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width)); margin: 28px auto 0; min-height: 0; background: var(--brand-ivory); }
+.home-hero-copy,.story-hero-copy,.products-hero > div:first-child,.archive-hero-copy { padding: clamp(30px, 5vw, 76px); }
+.home-hero-art,.story-hero-art,.products-hero-art,.archive-hero-visual { min-height: clamp(350px, 37vw, 560px); }
+.home-hero-copy h1,.story-hero-copy h1,.products-hero h1,.archive-hero-copy h1,.shop-hero h1,.contact-hero h1,.subpage-heading h1 { font-size: clamp(32px, 3.2vw, 48px); line-height: 1.3; font-weight: 600; letter-spacing: -.03em; }
+.intro-content h2,.section-topline h2,.archive-heading h2,.film-heading h2,.story-chapter-content h2,.story-principle > h2,.catalog-intro-row h2,.catalog-heading h2,.archive-introduction h2,.archive-section-heading h2,.archive-design h2,.shop-status h2,.contact-note h2,.detail-spec h2,.closing-section h2,.story-end h2,.archive-journal h2,.detail-story h2 { font-size: clamp(25px, 2.3vw, 36px); line-height: 1.4; font-weight: 600; letter-spacing: -.03em; }
+.product-copy h3,.catalog-info h3,.detail-summary h1 { font-size: clamp(25px, 2.4vw, 36px); line-height: 1.4; }
+.heritage-inner h2,.story-future h2,.archive-principles h2,.product-promise h2 { font-size: clamp(28px, 2.8vw, 40px); }
+.heritage-years { font-size: clamp(40px, 6vw, 76px); letter-spacing: -.045em; }
+.future-years { font-size: clamp(56px, 8vw, 96px); letter-spacing: -.045em; }
+.heritage-section,.story-future,.archive-principles,.product-promise,.closing-section,.story-end,.archive-journal,.detail-story,.contact-note { padding-block: var(--section-space); }
+.intro-content { padding-block: 40px; gap: 7%; }
+.hero-index,.section-no,.intro-rule,.product-number,.catalog-count,.catalog-index,.story-chapter-number,.principle-grid article > span,.archive-section-heading > span,.archive-card-meta > span:first-child,.collection-meta > span,.contact-list article > span { display: none; }
+.story-chapter { grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 90px); align-items: center; }
+.story-lead,.archive-introduction { grid-template-columns: minmax(100px,.55fr) 1fr 1fr; gap: clamp(20px, 3vw, 44px); }
+.contact-list article { grid-template-columns: 1fr auto; }
+.text-link,.light-link,.closing-link,.shop-contact-link { gap: 0; letter-spacing: -.03em; font-size: 13px; }
+.text-link > span[aria-hidden="true"],.light-link > span[aria-hidden="true"],.closing-link > span[aria-hidden="true"],.shop-contact-link > span[aria-hidden="true"] { display: none; }
+.text-link:hover { color: var(--brand-green); text-decoration: none; }
+.product-section,.story-principle,.archive-collections { background: var(--brand-surface); }
+.archive-image-field { background: repeating-linear-gradient(168deg,#aab398 0 28px,#879879 29px 31px,#aab398 32px 55px); }
+.archive-image-paper { background: #d9dcd3; }
+.collection-origin { background: #82967b; }
+.film-poster-mark { font-size: clamp(80px, 16vw, 180px); letter-spacing: -.06em; }
+.film-poster::before,.film-poster::after { display:none; }
+@media(max-width:760px){
+  :root { --page-gutter:20px; --header-height:72px; --section-space:64px; }
+  .home-hero,.story-hero,.products-hero,.archive-hero { margin-top:16px; }
+  .home-hero-copy,.story-hero-copy,.products-hero > div:first-child,.archive-hero-copy { min-height:0; padding:36px 22px 40px; }
+  .home-hero-copy h1,.story-hero-copy h1,.products-hero h1,.archive-hero-copy h1,.shop-hero h1,.contact-hero h1 { font-size:32px; line-height:1.35; }
+  .home-hero-art,.story-hero-art,.products-hero-art,.archive-hero-visual { min-height:280px; }
+  .story-lead,.story-chapter,.archive-introduction { grid-template-columns:1fr; gap:22px; }
+  .intro-content { padding-block:30px; }
+  .contact-list article { grid-template-columns:1fr; gap:10px; }
+  .contact-list article b { grid-column:auto; }
+  .shop-mark { font-size:64px; }
+}
