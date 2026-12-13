@@ -1,5 +1,5 @@
 {
-  "note": "Published web graphics are listed separately from pending original photography. Illustrations and motifs are not archival photographs or final product images. Pending paths are planning references and must not be loaded by public pages before files exist.",
+  "note": "Published web graphics and generated reconstructions are listed separately from pending original photography. Illustrations, motifs and generated reconstructions are not archival photographs or final product images. Pending paths are planning references and must not be loaded by public pages before files exist.",
   "assets": [
     {
       "id": "brand-logo",
@@ -11,10 +11,52 @@
     {
       "id": "founding-illustration",
       "path": "assets/images/sanggye-origin-illustration.svg",
-      "usage": "Founding story on home, story, archive and product introduction",
+      "usage": "Retained supporting artwork; public founding sections now use labeled photographic reconstructions",
       "ratio": "3:2",
-      "status": "published-illustration",
+      "status": "available-illustration",
       "source": "Website illustration based on the founding story; not a historical photograph"
+    },
+    {
+      "id": "heritage-cabbage-field",
+      "path": "assets/images/heritage-cabbage-field.webp",
+      "usage": "Founding landscape on home, story and related editorial sections",
+      "ratio": "3:2",
+      "width": 1536,
+      "height": 1024,
+      "status": "generated-reconstruction",
+      "source": "AI-generated black-and-white reconstruction of the cabbage-field setting in the founding story; not an archival photograph or a verified view of the actual location",
+      "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
+      "variants": [
+        { "path": "assets/images/heritage-cabbage-field-768.webp", "width": 768, "height": 512 }
+      ]
+    },
+    {
+      "id": "heritage-bus-office",
+      "path": "assets/images/heritage-bus-office.webp",
+      "usage": "Bus-office founding story on home, story, archive and product introduction",
+      "ratio": "3:2",
+      "width": 1536,
+      "height": 1024,
+      "status": "generated-reconstruction",
+      "source": "AI-generated black-and-white reconstruction of a bus used as an office beside a cabbage field; not an archival photograph or a verified depiction of the original bus",
+      "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
+      "variants": [
+        { "path": "assets/images/heritage-bus-office-768.webp", "width": 768, "height": 512 }
+      ]
+    },
+    {
+      "id": "heritage-paper-workshop",
+      "path": "assets/images/heritage-paper-workshop.webp",
+      "usage": "Manufacturing heritage on home, story and archive",
+      "ratio": "3:2",
+      "width": 1536,
+      "height": 1024,
+      "status": "generated-reconstruction",
+      "source": "AI-generated black-and-white reconstruction of a small tissue workshop; not an archival photograph or a verified depiction of the company's original workers or equipment",
+      "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
+      "variants": [
+        { "path": "assets/images/heritage-paper-workshop-768.webp", "width": 768, "height": 512 }
+      ]
     },
     {
       "id": "motif-bus",
