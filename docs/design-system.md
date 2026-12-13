@@ -3,12 +3,12 @@
 ## Design direction
 Modern Heritage: reinterpret the brand's real founding history in a contemporary, restrained visual language. Avoid nostalgic decoration for its own sake.
 
-## Provisional palette
-These values are working tokens only. Replace or tune them against the approved logo/BI source before final launch.
+## Brand palette
+Primary green #164130 is extracted from the supplied SVG logo. Other palette values are proposed web colors.
 
 | Token | Value | Role |
 |---|---|---|
-| Sanggye Green | #244534 | Primary brand color, key sections |
+| Sanggye Green | #164130 | Primary brand color, key sections |
 | Green Soft | #6F8874 | Hover and secondary emphasis |
 | Archive Ivory | #F4F0E6 | Heritage/editorial backgrounds |
 | Paper White | #FFFFFF | Main page background |
@@ -44,4 +44,4 @@ These values are working tokens only. Replace or tune them against the approved 
 - Ensure readable contrast and descriptive alt text.
 
 ## Approval notes
-The approved logo artwork, exact BI color values, product specifications and authentic archive images have not yet been supplied in this repository. Current tokens and image placeholders remain provisional.
+The supplied original logo is stored at assets/images/logo.svg. Secondary web colors, product specifications and authentic archive images remain subject to approval.
