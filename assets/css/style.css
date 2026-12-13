@@ -1034,3 +1034,25 @@ body { color:var(--brand-ink); background:#fff; }
  .related-pattern { background-size:180px 120px; }
  .detail-related-grid h3 { font-size:17px; }
 }
+
+/* R10 — cross-page layout and accessibility fixes */
+html { scroll-padding-top:calc(var(--header-height,106px) + 16px); }
+main { min-width:0; }
+main h1,main h2,main h3,main p { word-break:keep-all; overflow-wrap:break-word; }
+.heritage-header .header-inner > * { min-width:0; }
+.heritage-header .primary-nav a:focus-visible,.heritage-header .header-contact:focus-visible { outline:2px solid var(--brand-green); outline-offset:4px; }
+.heritage-story section[id],.journal-editorial section[id],.editorial-detail section[id],.collection-gift-story { scroll-margin-top:0; }
+.contact-list article { grid-template-columns:minmax(0,1fr) auto; }
+.contact-list article > div { min-width:0; }
+.contact-list article > b { font-weight:500; }
+@media(max-width:760px){
+ .heritage-header .primary-nav { justify-content:flex-start; max-height:calc(100dvh - 76px); overflow-y:auto; }
+ .heritage-header .primary-nav a { white-space:normal; }
+ .contact-list article { grid-template-columns:1fr; gap:10px; }
+ .contact-list article > b { justify-self:start; }
+ .heritage-footer .footer-nav { flex-wrap:wrap; }
+ .heritage-footer .footer-bottom { overflow-wrap:anywhere; }
+ .detail-related-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:360px){ .detail-related-grid { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce){ html { scroll-behavior:auto; } }
