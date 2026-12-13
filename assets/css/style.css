@@ -885,3 +885,51 @@ body { color:var(--brand-ink); background:#fff; }
  .collection-gift-inner .gift-pattern-panel { max-height:none; padding:20px; background-size:180px 120px; }
  .pattern-swatch { background-size:180px 120px; }
 }
+
+/* R07 — heritage story, white-led editorial composition */
+.heritage-story-opening { width:var(--layout-width); margin:0 auto; }
+.heritage-story-intro { padding:clamp(54px,7vw,100px) 0 36px; text-align:center; }
+.heritage-story-intro h1 { font-size:clamp(30px,3vw,44px); font-weight:500; color:var(--brand-green); line-height:1.4; margin:0 0 20px; }
+.heritage-story-intro > p:last-child { font-size:15px; line-height:1.85; margin:0; }
+.heritage-story-landscape { margin:0; }
+.heritage-story-landscape img { width:100%; height:auto; max-height:620px; object-fit:cover; object-position:center 58%; }
+.heritage-story-landscape figcaption { padding:10px 0; font-size:11px; color:var(--brand-ink); }
+.heritage-story .story-contents { justify-content:center; gap:clamp(18px,5vw,64px); padding:22px 0; }
+.heritage-story-chapter,.heritage-story-identity { width:var(--layout-width); margin:auto; display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1fr); align-items:start; gap:clamp(30px,9vw,130px); padding-block:var(--section-space); }
+.heritage-story h2 { color:var(--brand-green); font-size:clamp(26px,2.6vw,36px); font-weight:500; line-height:1.4; margin:0 0 22px; }
+.heritage-story .chapter-prose p,.heritage-story-identity p:not(.eyebrow),.heritage-story-belief p:not(.eyebrow),.heritage-story-next p:not(.eyebrow):not(.next-date p) { font-size:15px; line-height:1.95; word-break:keep-all; }
+.chapter-prose { max-width:650px; }
+.chapter-prose p:last-child { margin-bottom:0; }
+.chapter-date { color:var(--brand-green); display:block; font-size:clamp(52px,7vw,96px); line-height:1.1; letter-spacing:-.05em; font-weight:500; }
+.heritage-story-identity { border-top:1px solid var(--brand-line); grid-template-columns:minmax(0,.7fr) minmax(0,1fr); align-items:center; }
+.heritage-story-identity figure { margin:0; min-height:220px; display:grid; place-items:center; }
+.heritage-story-identity img { width:auto; height:clamp(150px,17vw,220px); object-fit:contain; }
+.heritage-story-identity > div { max-width:600px; }
+.heritage-story-belief { padding:var(--section-space) var(--site-inset); background:var(--brand-green); color:#fff; }
+.heritage-story-belief-inner { max-width:var(--content-width); margin:auto; }
+.heritage-story-belief .eyebrow,.heritage-story-belief h2 { color:#fff; }
+.belief-intro { max-width:620px; }
+.heritage-belief-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,6vw,84px); margin-top:40px; }
+.heritage-belief-grid article { border-top:1px solid rgba(255,255,255,.5); padding-top:24px; }
+.heritage-belief-grid h3 { font-size:clamp(23px,2.4vw,32px); font-weight:500; margin:0 0 18px; }
+.heritage-belief-grid p { max-width:470px; margin:0; }
+.heritage-everyday .chapter-aside img { width:min(70%,240px); height:auto; margin-top:24px; }
+.heritage-story-next { padding:var(--section-space) var(--site-inset); background:var(--brand-ivory); }
+.heritage-story-next-inner { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1fr); align-items:center; gap:clamp(30px,9vw,130px); max-width:var(--content-width); margin:auto; }
+.next-date p:last-child { color:var(--brand-green); font-size:clamp(64px,9vw,124px); font-weight:500; line-height:1.1; margin:0; letter-spacing:-.05em; }
+.next-date p:last-child span { font-size:.2em; letter-spacing:.02em; }
+.heritage-story-next-inner > div:last-child { max-width:650px; }
+.heritage-story-related { border-top:1px solid var(--brand-line); }
+@media(max-width:760px) {
+ .heritage-story-intro { padding:48px 0 28px; text-align:left; }
+ .heritage-story-intro h1 { font-size:30px; }
+ .heritage-story-intro br { display:none; }
+ .heritage-story-landscape img { max-height:none; object-fit:contain; }
+ .heritage-story .story-contents { justify-content:flex-start; gap:12px 22px; }
+ .heritage-story-chapter,.heritage-story-identity,.heritage-story-next-inner,.heritage-belief-grid { grid-template-columns:1fr; gap:24px; }
+ .heritage-story-identity figure { min-height:0; justify-content:start; }
+ .heritage-story-identity img { height:145px; }
+ .heritage-everyday .chapter-aside img { width:110px; margin-top:12px; }
+ .heritage-belief-grid { margin-top:26px; }
+ .next-date p:last-child { font-size:76px; }
+}
