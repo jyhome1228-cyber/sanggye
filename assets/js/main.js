@@ -64,6 +64,39 @@
     node.textContent = new Date().getFullYear();
   });
 
+
+  // Progressive enhancement: content stays visible without JS, observers or motion permission.
+  const motionReduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !motionReduced.matches) {
+    const targets = document.querySelectorAll(
+      ".heritage-editorial, .home-collection, .heritage-band, .home-journal, " +
+      ".collection-opening, .collection-list, .collection-gift-story, " +
+      ".heritage-story-chapter, .heritage-story-identity, .heritage-story-next, " +
+      ".journal-feature, .journal-principles, .journal-design, .journal-motifs"
+    );
+    if (targets.length) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      targets.forEach(target => {
+        target.classList.add("reveal-section");
+        observer.observe(target);
+      });
+      document.documentElement.classList.add("motion-ready");
+      motionReduced.addEventListener("change", event => {
+        if (event.matches) {
+          document.documentElement.classList.remove("motion-ready");
+          observer.disconnect();
+        }
+      }, { once: true });
+    }
+  }
+
   const carousel = document.querySelector(".home-carousel");
   if (!carousel) return;
 
