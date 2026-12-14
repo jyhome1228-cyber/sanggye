@@ -526,3 +526,18 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Heritage print details — motif gallery and restrained interaction */
+.journal-motifs { padding:0 0 var(--section-space); }
+.motif-print-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,2vw,28px); }
+.motif-print { border:1px solid var(--brand-line); background:var(--brand-ivory); }
+.motif-print-art { display:grid; place-items:center; aspect-ratio:4/3; margin:10px; border:1px solid #16413035; padding:20px; }
+.motif-print-art img { width:min(100%,150px); height:100px; object-fit:contain; }
+.motif-print figcaption { display:flex; flex-direction:column; gap:4px; border-top:1px solid var(--brand-line); padding:14px 16px; color:var(--brand-green); }
+.motif-print figcaption strong { font-size:15px; font-weight:600; }
+.motif-print figcaption span { font-size:12px; }
+.heritage-masthead,.reading-list,.question-list { border-top-color:var(--brand-green); }
+.hero-cta,.editorial-product-button { transition:background-color .18s ease,color .18s ease; }
+.collection-art:focus-visible { outline-offset:4px; }
+@media(max-width:760px){ .motif-print-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .motif-print-art { padding:12px; margin:8px; } .motif-print-art img { height:78px; } .motif-print figcaption { padding:12px; } }
+@media(prefers-reduced-motion:reduce){ .hero-cta,.editorial-product-button { transition:none; } }
