@@ -557,3 +557,49 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
 @media (prefers-reduced-motion:reduce) {
  .motion-ready .reveal-section { opacity:1!important; transform:none!important; transition:none!important; }
 }
+
+/* Responsive visual QA: image frames, consistent vertical rhythm and tablet layout */
+.heritage-photo { min-width:0; overflow:hidden; }
+.heritage-photo > img,.heritage-photo > a > img { display:block; width:100%; aspect-ratio:3/2; height:auto; object-fit:cover; }
+.heritage-photo .heritage-photo-caption { flex-shrink:0; padding:11px 3px 13px; }
+.hero-slide-visual { align-self:center; width:100%; margin:0; }
+.hero-photo > img { max-height:460px; object-fit:cover; }
+.hero-slide-copy { min-width:0; }
+.hero-slide-copy h2 { max-width:12em; }
+.origin-editorial-copy > p:not(.eyebrow),.chapter-prose > p,.journal-feature-copy > p:not(.eyebrow) { max-width:580px; }
+.collection-tiles { align-items:start; }
+.collection-tile { min-width:0; }
+.collection-art { overflow:hidden; }
+.collection-art .collection-art-graphic { display:block; object-fit:contain; }
+.collection-art-pattern .collection-art-graphic { object-fit:contain; }
+.collection-tile-copy { min-height:180px; }
+.collection-gift-inner .collection-art { max-width:100%; }
+.detail-related-grid > a { min-width:0; }
+.detail-related-grid figure { overflow:hidden; }
+.story-contents a,.journal-nav a,.detail-chapter-nav a,.collection-category-nav a { white-space:normal; }
+@media (min-width:761px) and (max-width:1100px){
+  .hero-slide { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:24px; padding:28px; min-height:420px; }
+  .hero-slide-copy h2 { font-size:clamp(29px,3.1vw,35px); }
+  .hero-photo { padding:9px 9px 0; }
+  .hero-photo .heritage-photo-caption { padding:8px 1px 10px; }
+  .heritage-editorial { gap:36px; }
+  .editorial-product,.journal-feature { gap:34px; }
+  .collection-art { min-height:245px; }
+  .collection-art .collection-art-graphic { height:125px; }
+  .collection-art-pattern .collection-art-graphic { height:160px; }
+  .collection-tile-copy { min-height:190px; }
+}
+@media (max-width:760px){
+  .hero-slide { gap:8px; }
+  .hero-slide-copy { min-height:0; padding-block:22px 12px; }
+  .hero-slide-copy h2 { max-width:none; }
+  .hero-photo > img { max-height:none; }
+  .heritage-photo .heritage-photo-caption { padding:10px 2px 12px; }
+  .heritage-editorial { padding-block:48px; }
+  .collection-editorial { padding-block:48px; }
+  .collection-tile-copy { min-height:0; }
+  .collection-art { min-height:250px; }
+  .collection-art-pattern .collection-art-graphic { object-fit:contain; }
+  .journal-feature-photo,.journal-principles-photo,.origin-scene-frame { margin:0; }
+  .heritage-story-landscape img { width:100%; }
+}
