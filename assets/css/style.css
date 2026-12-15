@@ -603,3 +603,22 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
   .journal-feature-photo,.journal-principles-photo,.origin-scene-frame { margin:0; }
   .heritage-story-landscape img { width:100%; }
 }
+
+/* Approved product photography mode. Keep print artwork until launch assets exist.
+   Photo replacement: swap the motif/labels for a <picture> or <img class="product-photo">
+   and add .has-product-photo to the existing data-product-media element. */
+[data-product-media] { isolation:isolate; }
+[data-product-media].has-product-photo { display:grid; grid-template-rows:minmax(0,1fr); place-items:center; padding:clamp(18px,3vw,44px); background:var(--brand-ivory); }
+[data-product-media].has-product-photo::before { display:none; }
+[data-product-media].has-product-photo > picture { display:grid; place-items:center; width:100%; height:100%; min-height:0; }
+[data-product-media].has-product-photo img.product-photo,
+[data-product-media].has-product-photo > picture img { display:block; width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; filter:none; transform:none; }
+[data-product-media].has-product-photo:hover img.product-photo,
+[data-product-media].has-product-photo:hover > picture img { transform:none; }
+[data-product-media="everyday"],[data-product-media="gift"] { aspect-ratio:3/2; }
+[data-product-media="everyday-detail"] { aspect-ratio:6/5; }
+[data-product-media="gift-story"] { aspect-ratio:3/2; }
+@media(max-width:760px) {
+ [data-product-media].has-product-photo { min-height:240px; padding:20px; }
+ [data-product-media="everyday-detail"] { aspect-ratio:3/2; }
+}
