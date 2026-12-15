@@ -542,11 +542,13 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
 @media(max-width:760px){ .motif-print-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .motif-print-art { padding:12px; margin:8px; } .motif-print-art img { height:78px; } .motif-print figcaption { padding:12px; } }
 @media(prefers-reduced-motion:reduce){ .hero-cta,.editorial-product-button { transition:none; } }
 
-/* Editorial motion: optional, low-distance, one-time section entrance. */
+/* Editorial motion is fail-open: never hide an unvisited section or its links. */
+@keyframes editorial-enter {
+  from { transform:translateY(8px); }
+  to { transform:none; }
+}
 @media (prefers-reduced-motion:no-preference) {
-  .motion-ready .reveal-section:not(.is-visible) { opacity:0; transform:translateY(14px); }
-  .motion-ready .reveal-section { transition:opacity .48s ease-out,transform .48s ease-out; }
-  .motion-ready .reveal-section.is-visible { opacity:1; transform:none; }
+  .reveal-section.is-visible:not(:focus-within):not(:target) { animation:editorial-enter .42s ease-out both; }
 }
 .heritage-anniversary-label { display:inline-block; margin-top:14px; border-top:1px solid rgba(255,255,255,.55); padding-top:11px; color:#fff; font-size:11px; font-weight:500; letter-spacing:.055em; line-height:1.7; }
 .heritage-band .heritage-years { text-wrap:nowrap; }
@@ -554,8 +556,8 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
  .heritage-anniversary-label { font-size:10px; }
  .heritage-band .heritage-years { font-size:clamp(31px,9vw,54px); }
 }
-@media (prefers-reduced-motion:reduce) {
- .motion-ready .reveal-section { opacity:1!important; transform:none!important; transition:none!important; }
+@media (prefers-reduced-motion:reduce), print {
+  .reveal-section { animation:none!important; transform:none!important; }
 }
 
 /* Responsive visual QA: image frames, consistent vertical rhythm and tablet layout */
@@ -621,4 +623,37 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
 @media(max-width:760px) {
  [data-product-media].has-product-photo { min-height:240px; padding:20px; }
  [data-product-media="everyday-detail"] { aspect-ratio:3/2; }
+}
+
+/* Heritage-to-collection: a restrained print-inspired graphic strip. */
+.identity-bridge {
+  width:var(--layout-width); margin-inline:auto; padding-block:clamp(28px,4vw,48px);
+  border-top:1px solid var(--brand-line); display:grid;
+  grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+  align-items:center; gap:clamp(28px,5vw,72px);
+}
+.identity-bridge-copy { min-width:0; }
+.identity-bridge-copy h2 { font-size:clamp(24px,2.4vw,34px); line-height:1.35; margin:0 0 12px; }
+.identity-bridge-copy > p { max-width:380px; margin:0; line-height:1.8; word-break:keep-all; }
+.identity-bridge-copy .text-link { margin-top:8px; }
+.identity-bridge-motifs {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px;
+  background:var(--brand-line); border:1px solid var(--brand-line);
+}
+.identity-bridge-motifs figure {
+  display:grid; grid-template-rows:minmax(0,1fr) auto; place-items:center; gap:10px;
+  margin:0; min-width:0; min-height:156px; padding:clamp(14px,2vw,24px) 10px;
+  background:var(--brand-ivory); text-align:center;
+}
+.identity-bridge-motifs img { display:block; width:min(100%,140px); height:clamp(62px,8vw,104px); object-fit:contain; }
+.identity-bridge-motifs figcaption { color:var(--brand-green); font-size:13px; line-height:1.5; word-break:keep-all; }
+@media(max-width:900px) {
+  .identity-bridge { grid-template-columns:1fr; gap:20px; }
+  .identity-bridge-copy h2 br { display:none; }
+  .identity-bridge-copy > p { max-width:560px; }
+}
+@media(max-width:480px) {
+  .identity-bridge-motifs figure { min-height:116px; padding:10px 5px; gap:8px; }
+  .identity-bridge-motifs img { height:64px; }
+  .identity-bridge-motifs figcaption { font-size:11px; }
 }

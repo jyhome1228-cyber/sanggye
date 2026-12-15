@@ -69,7 +69,7 @@
   const motionReduced = matchMedia("(prefers-reduced-motion: reduce)");
   if ("IntersectionObserver" in window && !motionReduced.matches) {
     const targets = document.querySelectorAll(
-      ".heritage-editorial, .home-collection, .heritage-band, .home-journal, " +
+      ".heritage-editorial, .identity-bridge, .home-collection, .heritage-band, .home-journal, " +
       ".collection-opening, .collection-list, .collection-gift-story, " +
       ".heritage-story-chapter, .heritage-story-identity, .heritage-story-next, " +
       ".journal-feature, .journal-principles, .journal-design, .journal-motifs"
@@ -78,19 +78,20 @@
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            if (!motionReduced.matches && !entry.target.matches(":focus-within, :target") && !entry.target.querySelector(":target")) {
+              entry.target.classList.add("is-visible");
+            }
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+      }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
       targets.forEach(target => {
         target.classList.add("reveal-section");
         observer.observe(target);
       });
-      document.documentElement.classList.add("motion-ready");
       motionReduced.addEventListener("change", event => {
         if (event.matches) {
-          document.documentElement.classList.remove("motion-ready");
+          targets.forEach(target => target.classList.remove("is-visible"));
           observer.disconnect();
         }
       }, { once: true });
