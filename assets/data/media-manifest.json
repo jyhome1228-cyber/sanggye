@@ -113,6 +113,24 @@
       "ratio": "1200:630",
       "status": "published-graphic",
       "source": "Original logo and public brand copy"
+    },
+    {
+      "id": "packaging-materials-concept",
+      "path": "assets/images/packaging-materials-concept.webp",
+      "usage": "Home and collection gift card, labeled prelaunch materials study",
+      "ratio": "3:2",
+      "width": 1536,
+      "height": 1024,
+      "status": "generated-concept",
+      "source": "AI-generated unbranded packaging materials still life; not final packaging, product configuration or real product photography",
+      "caption": "패키지 콘셉트 연출 · 실제 제품 아님",
+      "variants": [
+        {
+          "path": "assets/images/packaging-materials-concept-768.webp",
+          "width": 768,
+          "height": 512
+        }
+      ]
     }
   ],
   "pending_assets": [

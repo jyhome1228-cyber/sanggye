@@ -657,3 +657,18 @@ figcaption { padding-top: 12px; font-size: 12px; line-height: 1.65; color: var(-
   .identity-bridge-motifs img { height:64px; }
   .identity-bridge-motifs figcaption { font-size:11px; }
 }
+
+/* Prelaunch photographic materials concept; deliberately not a product photo. */
+.collection-art.collection-concept-art {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  gap:0; padding:0; background:var(--brand-ivory); color:var(--brand-green);
+  border:1px solid var(--brand-line); aspect-ratio:3/2;
+}
+.collection-art.collection-concept-art::before { display:none; }
+.collection-concept-photo { display:block; flex:1 1 0; min-height:0; width:100%; overflow:hidden; }
+.collection-concept-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.collection-concept-caption {
+  display:block; text-align:left; padding:10px 14px; font-size:12px; line-height:1.6;
+  border-top:1px solid var(--brand-line); background:var(--brand-paper); color:var(--brand-green);
+}
+@media(max-width:760px) { .collection-concept-caption { font-size:11px; } }
