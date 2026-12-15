@@ -27,7 +27,11 @@
       "source": "AI-generated black-and-white reconstruction of the cabbage-field setting in the founding story; not an archival photograph or a verified view of the actual location",
       "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
       "variants": [
-        { "path": "assets/images/heritage-cabbage-field-768.webp", "width": 768, "height": 512 }
+        {
+          "path": "assets/images/heritage-cabbage-field-768.webp",
+          "width": 768,
+          "height": 512
+        }
       ]
     },
     {
@@ -41,7 +45,11 @@
       "source": "AI-generated black-and-white reconstruction of a bus used as an office beside a cabbage field; not an archival photograph or a verified depiction of the original bus",
       "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
       "variants": [
-        { "path": "assets/images/heritage-bus-office-768.webp", "width": 768, "height": 512 }
+        {
+          "path": "assets/images/heritage-bus-office-768.webp",
+          "width": 768,
+          "height": 512
+        }
       ]
     },
     {
@@ -55,7 +63,11 @@
       "source": "AI-generated black-and-white reconstruction of a small tissue workshop; not an archival photograph or a verified depiction of the company's original workers or equipment",
       "caption": "창업 이야기를 바탕으로 재현한 이미지입니다.",
       "variants": [
-        { "path": "assets/images/heritage-paper-workshop-768.webp", "width": 768, "height": 512 }
+        {
+          "path": "assets/images/heritage-paper-workshop-768.webp",
+          "width": 768,
+          "height": 512
+        }
       ]
     },
     {
@@ -138,6 +150,50 @@
       "usage": "Future brand film section; not currently displayed",
       "status": "not-displayed",
       "requirement": "Final video, poster, captions and playback controls before adding the section"
+    }
+  ],
+  "product_image_slots": [
+    {
+      "key": "everyday",
+      "pages": [
+        "index.html",
+        "products/index.html"
+      ],
+      "proposed_asset": "assets/images/product-everyday.webp",
+      "status": "awaiting-approved-photography",
+      "aspect_ratio": "3:2",
+      "fit": "contain"
+    },
+    {
+      "key": "gift",
+      "pages": [
+        "index.html",
+        "products/index.html"
+      ],
+      "proposed_asset": "assets/images/product-gift.webp",
+      "status": "awaiting-approved-photography",
+      "aspect_ratio": "3:2",
+      "fit": "contain"
+    },
+    {
+      "key": "everyday-detail",
+      "pages": [
+        "products/detail/index.html"
+      ],
+      "proposed_asset": "assets/images/product-everyday-detail.webp",
+      "status": "awaiting-approved-photography",
+      "aspect_ratio": "6:5 desktop / 3:2 mobile",
+      "fit": "contain"
+    },
+    {
+      "key": "gift-story",
+      "pages": [
+        "products/index.html"
+      ],
+      "proposed_asset": "assets/images/product-gift-lifestyle.webp",
+      "status": "awaiting-approved-photography",
+      "aspect_ratio": "3:2",
+      "fit": "contain"
     }
   ]
 }
