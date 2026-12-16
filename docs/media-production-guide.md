@@ -94,3 +94,8 @@ HTML 교체 예시:
 `assets/images/packaging-materials-concept.webp` · `assets/images/packaging-materials-concept-768.webp`
 
 아이보리 종이, 짙은 녹색 포장지, 화장지를 활용한 AI 생성 소재 연출입니다. 확정 제품이나 실제 판매 포장, 실제 구성의 사진이 아닙니다. 메인과 제품 목록의 선물 컬렉션 영역에 “패키지 콘셉트 연출 · 실제 제품 아님”을 표기합니다. 실제 패키지 사진이 승인되면 기존 `gift` 슬롯을 교체하고 콘셉트 캡션도 제거합니다.
+
+### 메인 파노라마 이미지
+
+- `assets/images/heritage-cabbage-panorama.webp` (1942 × 809): 창업 이야기를 바탕으로 생성한 1970년대 배추밭과 마을의 흑백 연출 이미지. 실제 사료가 아니며 메인 캡션에 재현 이미지임을 표시한다.
+- 모바일은 기존 3:2 배추밭 이미지를 사용해 가독성과 구도를 유지한다.

@@ -35,6 +35,17 @@
       ]
     },
     {
+      "id": "heritage-cabbage-panorama",
+      "path": "assets/images/heritage-cabbage-panorama.webp",
+      "usage": "Desktop founding carousel panorama; mobile loads existing 3:2 field image",
+      "ratio": "approximately 2.4:1",
+      "width": 1942,
+      "height": 809,
+      "status": "generated-reconstruction",
+      "source": "AI-generated black-and-white panoramic reconstruction inspired by the founding story; not a historical photograph or verified location",
+      "caption": "창업 이야기를 바탕으로 재현한 이미지"
+    },
+    {
       "id": "heritage-bus-office",
       "path": "assets/images/heritage-bus-office.webp",
       "usage": "Bus-office founding story on home, story, archive and product introduction",

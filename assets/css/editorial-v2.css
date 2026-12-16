@@ -171,3 +171,35 @@ h3 { font-size:clamp(18px,1.55vw,23px); }
 @media(prefers-reduced-motion:reduce) {
   .home-carousel .hero-slide.is-entering { animation:none; }
 }
+
+/* Photo-led editorial journal: each photograph and graphic has a provenance caption. */
+.journal-gallery { display:block; }
+.journal-gallery-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:28px; }
+.journal-gallery-heading h2 { margin-bottom:8px; }
+.journal-gallery-heading p:not(.eyebrow) { margin:0; }
+.journal-gallery-heading .text-link { margin:0; flex-shrink:0; }
+.journal-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.6vw,40px); }
+.journal-gallery-card { display:flex; flex-direction:column; min-width:0; }
+.journal-gallery-media { position:relative; display:flex; flex-direction:column; margin:0; background:var(--brand-surface); overflow:hidden; }
+.journal-gallery-media > img { display:block; width:100%; aspect-ratio:3/2; height:auto; object-fit:cover; transition:filter .2s; }
+.journal-gallery-media figcaption { padding:9px 10px; font-size:11px; line-height:1.55; color:var(--brand-green); background:#f4f3eb; }
+.journal-gallery-logo { background:var(--brand-ivory); }
+.journal-gallery-logo > img { padding:clamp(28px,4vw,56px); object-fit:contain; }
+.journal-gallery-copy { padding:18px 0 22px; flex:1; border-bottom:1px solid var(--brand-line); }
+.journal-gallery-copy .reading-category { margin-bottom:7px; font-size:12px; }
+.journal-gallery-copy h3 { font-size:clamp(19px,1.6vw,23px); line-height:1.5; margin-bottom:9px; }
+.journal-gallery-copy p:not(.reading-category) { font-size:14px; line-height:1.75; margin:0; }
+.journal-gallery-card:hover h3 { text-decoration:underline; text-underline-offset:4px; }
+.journal-gallery-card:hover .journal-gallery-media > img { filter:brightness(.94); }
+@media(max-width:760px) {
+ .journal-gallery-heading { align-items:flex-start; flex-direction:column; gap:10px; margin-bottom:22px; }
+ .journal-gallery-grid { grid-template-columns:1fr; gap:28px; }
+ .journal-gallery-logo > img { padding:42px; }
+ .journal-gallery-copy { padding:15px 0 18px; }
+}
+@media(prefers-reduced-motion:reduce) { .journal-gallery-media > img { transition:none; } }
+
+/* Wide founding photograph with mobile-specific framing. */
+.home-carousel .hero-photo > .hero-panoramic-picture { display:block; width:100%; }
+.home-carousel .hero-photo > .hero-panoramic-picture > img { display:block; width:100%; height:var(--hero-visual-height); max-height:none; aspect-ratio:auto; object-fit:cover; object-position:center 54%; }
+@media(max-width:760px) { .home-carousel .hero-photo > .hero-panoramic-picture > img { object-position:center; } }
