@@ -203,3 +203,99 @@ h3 { font-size:clamp(18px,1.55vw,23px); }
 .home-carousel .hero-photo > .hero-panoramic-picture { display:block; width:100%; }
 .home-carousel .hero-photo > .hero-panoramic-picture > img { display:block; width:100%; height:var(--hero-visual-height); max-height:none; aspect-ratio:auto; object-fit:cover; object-position:center 54%; }
 @media(max-width:760px) { .home-carousel .hero-photo > .hero-panoramic-picture > img { object-position:center; } }
+
+/* 1977 Sanggye: unified heritage-green website and centered two-tier masthead. */
+:root {
+  color-scheme:dark;
+  --brand-paper:#164130;
+  --brand-surface:#1b4836;
+  --brand-ivory:#1b4836;
+  --brand-kraft:#204c3a;
+  --brand-ink:#f9faf6;
+  --brand-muted:#dce8df;
+  --brand-line:rgba(255,255,255,.24);
+  --header-height:200px;
+}
+html,body { background:var(--brand-green); color:var(--brand-ink); }
+h1,h2,h3,.eyebrow,
+.heritage-masthead,.text-link,.closing-link,.shop-contact-link,.collection-link,
+.heritage-photo-caption,.journal-copy p,.reading-category,.reading-action,
+.collection-category-nav a,.story-contents a,.journal-nav a,.detail-chapter-nav a,
+.collection-opening-signature,.collection-art,.collection-art-pattern,
+.identity-bridge-motifs figcaption,.chapter-date,.next-date p:last-child,
+.journal-history-year,.detail-path,.editorial-product-image figcaption,
+.product-intro,.product-release p,.shop-mark,.question-list summary,.help-links a,
+.page-status p,.contact-channel,.gift-pattern-panel figcaption,.motif-print figcaption {
+  color:var(--brand-ink);
+}
+:focus-visible { outline-color:#fff; }
+::selection { background:#f9faf6; color:#164130; }
+.site-header {
+  height:auto; min-height:var(--header-height); background:var(--brand-green);
+  border-bottom:1px solid var(--brand-line); padding-inline:var(--site-inset);
+}
+.site-header .header-inner {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; height:auto; min-height:var(--header-height); padding:16px 0 9px;
+}
+.site-header .brand { height:auto; justify-self:center; align-self:center; flex:none; }
+.heritage-header .brand-logo { height:116px; width:auto; max-width:100%; }
+.site-header .primary-nav {
+  display:flex; flex-direction:row; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:clamp(24px,3.2vw,52px); padding:0; margin:0;
+}
+.site-header .primary-nav a {
+  min-height:44px; font-size:15px; font-weight:500; color:#fff; white-space:nowrap;
+}
+.site-header .primary-nav a[aria-current="page"] { font-weight:600; }
+.site-header .primary-nav a::after { background:#fff; }
+.site-footer { border-top:1px solid var(--brand-line); }
+.home-carousel,.home-carousel .hero-slide,.home-carousel .hero-slide-visual {
+  background:var(--brand-green); color:var(--brand-ink);
+}
+.home-carousel .hero-slide-copy h2,.home-carousel .hero-photo .heritage-photo-caption {
+  color:var(--brand-ink);
+}
+.hero-copy-actions .hero-cta,.editorial-product-button {
+  background:#f9faf6; color:#164130; border:1px solid #f9faf6;
+}
+.hero-copy-actions .hero-secondary,.hero-cta,.hero-copy-actions .hero-secondary:hover {
+  color:#fff; background:transparent; border:1px solid rgba(255,255,255,.65);
+}
+.hero-copy-actions .hero-cta:hover,.editorial-product-button:hover,.hero-cta:hover,
+.hero-copy-actions .hero-secondary:hover {
+  color:#164130; background:#e2ebe1; border-color:#e2ebe1;
+}
+.hero-controls button { color:#fff; }
+.hero-dots button[aria-current="true"]::after,.status-dot { background:#fff; }
+.identity-bridge-motifs figure,.collection-art-daily:not(.has-product-photo),
+.journal-gallery-logo,.journal-gallery-media,.journal-gallery-media figcaption {
+  background:var(--brand-surface); color:var(--brand-ink);
+}
+.collection-art-gift { color:var(--brand-ink); background:#1b4836; border-color:var(--brand-line); }
+.collection-art,.collection-art-pattern,.collection-art::before,.collection-art-pattern::before,
+.motif-print-art,.page-status,.collection-opening-signature,.collection-picture,
+.heritage-masthead,.reading-list,.question-list {
+  border-color:var(--brand-line);
+}
+.shop-hero,.contact-hero,.home-collection,.collection-gift-story,.brand-pattern-closing {
+  background:var(--brand-green);
+}
+.brand-pattern-strip,.gift-pattern-panel,.journal-design-pattern,.related-pattern {
+  background-image:url('../images/sanggye-pattern-green.svg');
+}
+main img[src$="/logo.svg"],main img[src*="/motif-"] {
+  filter:brightness(0) invert(1);
+}
+@media(max-width:760px) {
+  :root { --header-height:164px; }
+  .site-header { padding-inline:12px; }
+  .site-header .header-inner { gap:5px; padding:12px 0 6px; }
+  .heritage-header .brand-logo { height:100px; }
+  .site-header .primary-nav { gap:4px clamp(9px,2.5vw,20px); }
+  .site-header .primary-nav a { min-height:40px; font-size:clamp(11px,3.4vw,14px); }
+}
+@media(max-width:340px) {
+  .site-header .primary-nav { gap:0 9px; }
+  .site-header .primary-nav a { font-size:11px; }
+}
