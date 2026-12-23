@@ -631,3 +631,18 @@ main.sg-magazine-page{min-height:55vh}
 main.sg-magazine-page .sg-page-opening{grid-template-columns:minmax(0,1fr)}
 main .sg-magazine-empty{width:var(--layout-width);margin:0 auto;padding:48px 0 100px;border-top:1px solid var(--brand-line);color:var(--brand-muted);font-size:15px}
 @media(max-width:760px){main .sg-magazine-empty{padding:32px 0 72px} .site-header .primary-nav{gap:clamp(7px,2.3vw,14px)}}
+
+/* Header identity: larger emblem, roomier navigation. */
+:root{--header-height:254px}
+.site-header.heritage-header .header-inner{gap:20px;padding:22px 0 18px}
+.site-header.heritage-header .brand-logo{height:153.4px;width:auto}
+.site-header.heritage-header .primary-nav a{font-size:calc(14px + 2pt);min-height:40px}
+.site-header.heritage-header .primary-nav{gap:42px}
+@media(max-width:760px){
+  :root{--header-height:194px}
+  .site-header.heritage-header .header-inner{gap:11px;padding:17px 0 10px}
+  .site-header.heritage-header .brand-logo{height:114.4px}
+  .site-header.heritage-header .primary-nav{width:100%;gap:clamp(7px,2.3vw,15px);flex-wrap:nowrap}
+  .site-header.heritage-header .primary-nav a{font-size:clamp(13px,3.7vw,15.67px);min-height:40px;white-space:nowrap}
+}
+@media(max-width:350px){.site-header.heritage-header .primary-nav{gap:6px}.site-header.heritage-header .primary-nav a{font-size:13px}}
