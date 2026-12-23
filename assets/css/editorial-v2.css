@@ -625,3 +625,9 @@ main .sg-catalog-item{min-width:0;margin:0;padding:0}
 main .sg-catalog-blank{aspect-ratio:1;background:#fff;border:1px solid #e1e5e3;box-sizing:border-box}
 main .sg-catalog-item h2{font-size:16px;line-height:1.5;font-weight:550;margin:12px 0 0;word-break:keep-all}
 @media(max-width:760px){:root{--header-height:140px}.site-header .header-inner{gap:3px;padding:10px 0 4px}.site-header.heritage-header .brand-logo{height:88px}.sg-catalog-section{padding:26px 0 42px!important}main .sg-catalog-heading{align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:18px}main .sg-catalog-heading h1{font-size:24px}main .sg-catalog-heading p{font-size:13px}main .sg-catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}main .sg-catalog-item h2{font-size:15px;margin-top:8px}}
+
+/* Magazine listing */
+main.sg-magazine-page{min-height:55vh}
+main.sg-magazine-page .sg-page-opening{grid-template-columns:minmax(0,1fr)}
+main .sg-magazine-empty{width:var(--layout-width);margin:0 auto;padding:48px 0 100px;border-top:1px solid var(--brand-line);color:var(--brand-muted);font-size:15px}
+@media(max-width:760px){main .sg-magazine-empty{padding:32px 0 72px} .site-header .primary-nav{gap:clamp(7px,2.3vw,14px)}}
