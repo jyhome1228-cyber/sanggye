@@ -355,3 +355,86 @@ main img[src$="/logo.svg"],main img[src*="/motif-"] {
 .story-contents a:hover,.journal-nav a:hover,.detail-chapter-nav a:hover,.collection-category-nav a:hover {
   text-decoration:underline; text-underline-offset:5px;
 }
+
+/* CFINDER editorial scale, adapted to Sanggye's own identity. */
+:root{color-scheme:light;--brand-paper:#fff;--brand-surface:#fff;--brand-ivory:#fff;--brand-kraft:#fff;--brand-ink:#202020;--brand-muted:#555;--brand-line:#e1e5e3;--content-width:1344px;--page-gutter:clamp(24px,3.35vw,48px);--header-height:148px;--section-space:64px;--sg-page-title:28px;--sg-section-title:23px;--sg-subtitle:18px}
+html,body{background:#fff;color:#202020}
+body{font-size:16px;line-height:1.75;letter-spacing:-.03em}
+main h1,main h2,main h3{color:#202020;font-weight:650;letter-spacing:-.03em;text-wrap:pretty;line-height:1.4}
+main h1{font-size:var(--sg-page-title)}
+main h2,main .identity-bridge-copy h2,main .journal-opening h1{font-size:var(--sg-section-title)}
+main h3,main .journal-history h3,main .journal-entry-copy h3,main .detail-related-grid h3,main .contact-list h2,main .journal-gallery-copy h3,main .heritage-belief-grid h3{font-size:var(--sg-subtitle)}
+main .eyebrow{font-size:12px;color:var(--brand-green);font-weight:600;letter-spacing:0;margin-bottom:9px}
+main p:not(.eyebrow),main .heritage-desc{color:#333}
+main .heritage-photo-caption,main figcaption,main .heritage-photo-source{color:#555}
+main .text-link,main .light-link,main .closing-link,main .shop-contact-link,main .collection-link,main .reading-action,main .contact-channel,main .detail-path{color:var(--brand-green);font-weight:550}
+:focus-visible{outline-color:var(--brand-green)}
+::selection{background:var(--brand-green);color:#fff}
+.site-header{min-height:var(--header-height);background:var(--brand-green);border:0}
+.site-header .header-inner{min-height:var(--header-height);gap:8px;padding:12px 0 4px}
+.heritage-header .brand-logo{height:92px}
+.site-header .primary-nav{gap:36px}
+.site-header .primary-nav a{font-size:14px;min-height:38px;font-weight:500}
+.site-header .primary-nav a[aria-current=page]{font-weight:650}
+.site-footer{background:#fff;color:#202020;border-top:1px solid var(--brand-line);padding-top:30px}
+.footer-business,.footer-bottom{border-top:1px solid var(--brand-line)}
+.footer-main{padding-bottom:20px}
+.brand-footer .brand-logo{height:64px;filter:none}
+.site-footer a:focus-visible{outline-color:var(--brand-green)}
+/* Homepage: two-column opening, image and copy at a consistent content width. */
+.home-carousel{width:var(--layout-width);margin:44px auto 0;--hero-visual-height:clamp(280px,30vw,415px);background:#fff;color:#202020}
+.home-carousel .hero-slide{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto;align-items:center;gap:clamp(28px,4vw,62px);background:#fff;color:#202020}
+.home-carousel .hero-slide-copy{grid-column:1;grid-row:1;width:100%;min-height:0;display:flex;flex-direction:column;gap:13px;align-items:flex-start;padding:20px 0;margin:0}
+.home-carousel .hero-slide-copy h2{font-size:var(--sg-page-title);line-height:1.4;font-weight:650;color:#202020;max-width:none}
+.home-carousel .hero-slide-visual{grid-column:2;grid-row:1;background:#fff}
+.home-carousel .hero-photo .heritage-photo-caption{width:100%;color:#444;min-height:0; padding:8px 0}
+.hero-copy-body>p{font-size:16px;line-height:1.75}
+.hero-copy-actions{margin-top:18px}
+.home-carousel .hero-controls{position:static;min-height:44px;padding:0;background:transparent;pointer-events:auto;width:100%;border-bottom:1px solid var(--brand-line)}
+.home-carousel .hero-controls button{color:var(--brand-green);text-shadow:none}
+.home-carousel .hero-controls button:hover{background:#f2f4f2}
+.home-carousel .hero-dots button::after{background:#c3cbc5;box-shadow:none;border-radius:0;width:16px;height:2px}
+.home-carousel .hero-dots button[aria-current=true]::after{background:var(--brand-green);width:22px;height:2px}
+.hero-copy-actions .hero-cta,.editorial-product-button,main .hero-cta{background:var(--brand-green);color:#fff;border:1px solid var(--brand-green);min-height:42px}
+.hero-copy-actions .hero-secondary{background:#fff;color:var(--brand-green);border:1px solid var(--brand-green);min-height:42px}
+.hero-copy-actions .hero-cta:hover,.editorial-product-button:hover,main .hero-cta:hover,.hero-copy-actions .hero-secondary:hover{background:#fff;color:var(--brand-green);border-color:var(--brand-green)}
+/* Keep white page surfaces and reserve color for artwork, links and controls. */
+main .heritage-band,main .heritage-story-belief,main .home-collection,main .collection-gift-story,main .shop-hero,main .contact-hero,main .shop-contact,main .contact-note,main .brand-pattern-closing,main .journal-principles{background:#fff;color:#202020}
+main .heritage-years,main .chapter-date,main .next-date p:last-child,main .journal-history-year{font-family:inherit;font-size:28px;color:var(--brand-green);font-weight:650;line-height:1.4}
+main .heritage-band .heritage-years{font-size:28px}
+main .heritage-anniversary-label{color:var(--brand-green)}
+main .shop-mark{display:none}
+main .collection-opening-signature{background:#fff;color:#202020;border:1px solid var(--brand-line);min-height:180px;padding:24px}
+main .collection-opening-signature img{height:85px;filter:none}
+main .collection-opening-signature p{color:#333}
+main img[src$="/logo.svg"],main img[src*="/motif-"]{filter:none}
+main .collection-art,main .collection-art-daily:not(.has-product-photo),main .collection-art-gift,main .collection-art-pattern,main .collection-art.collection-concept-art,main .journal-gallery-logo,main .journal-gallery-media,main .journal-gallery-media figcaption,main .journal-design-logo,main .journal-visual,main .identity-bridge-motifs figure,main .motif-print-art{background:#fff;color:#202020}
+main .collection-art,main .journal-design-logo,main .journal-gallery-logo,main .identity-bridge-motifs figure{border:1px solid var(--brand-line)}
+main .collection-art{min-height:0;aspect-ratio:1.7}
+main .collection-art-graphic{max-height:104px;width:auto}
+main .collection-art-caption{color:#333}
+main .collection-concept-caption{color:#333;background:#fff}
+main .identity-bridge{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+main .identity-bridge-motifs{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:8px}
+main .identity-bridge-motifs figure{min-height:170px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+main .identity-bridge-motifs figure img{width:100%;height:128px;object-fit:contain;max-width:none}
+main .identity-bridge-motifs figure:last-child{background:var(--brand-green);color:#fff}
+main .identity-bridge-motifs figure:last-child figcaption{color:#fff}
+main .journal-design-pattern{background:var(--brand-green) url('../images/lettuce-pattern.svg') no-repeat center;background-size:auto 84%}
+main .brand-pattern-strip{background:var(--brand-green) url('../images/lettuce-pattern.svg') repeat center;background-size:110px auto;height:56px;margin-bottom:28px}
+main .gift-pattern-panel,main .related-pattern{background:var(--brand-green) url('../images/lettuce-pattern.svg') no-repeat center;background-size:auto 90%}
+main .related-identity{background:var(--brand-green)}
+main .journal-nav a,main .collection-category-nav a,main .detail-chapter-nav a,main .story-contents a{color:var(--brand-green)}
+main .status-dot{background:var(--brand-green)}
+main .question-list details,.contact-list article{border-bottom:1px solid var(--brand-line)}
+main .question-list summary{font-size:16px;color:#202020}
+main .contact-channel{font-size:17px}
+main .journal-gallery-copy{padding:12px 0 16px}
+main .shop-hero,main .contact-hero{padding-top:42px;padding-bottom:36px}
+main .shop-status{text-align:left;max-width:var(--content-width)}
+main .shop-status > p:not(.eyebrow){margin-inline:0}
+main .shop-status-actions{justify-content:flex-start}
+main .home-collection .collection-heading,main .journal-gallery-heading{align-items:center}
+@media(max-width:760px){:root{--header-height:120px;--page-gutter:20px;--section-space:44px;--sg-page-title:25px;--sg-section-title:21px;--sg-subtitle:17px}body{font-size:15px}.site-header .header-inner{padding:10px 0 3px;gap:3px}.heritage-header .brand-logo{height:69px}.site-header .primary-nav{gap:clamp(8px,2.5vw,20px)}.site-header .primary-nav a{font-size:12px;min-height:35px}.home-carousel{margin-top:25px;--hero-visual-height:clamp(210px,64vw,320px)}.home-carousel .hero-slide{grid-template-columns:1fr;gap:16px}.home-carousel .hero-slide-copy,.home-carousel .hero-slide-visual{grid-column:1;grid-row:auto}.home-carousel .hero-slide-copy{padding:0;gap:12px}.hero-copy-body>p{font-size:15px}.home-carousel .hero-photo .heritage-photo-caption{padding:5px 0}.home-carousel .hero-controls{min-height:40px}main .identity-bridge{grid-template-columns:1fr;gap:20px}main .identity-bridge-motifs figure{min-height:135px}main .identity-bridge-motifs figure img{height:96px}main .collection-art{aspect-ratio:1.5}main .shop-hero,main .contact-hero{padding-block:28px}.site-footer{padding-top:24px}.brand-footer .brand-logo{height:54px}}
+
+.journal-heritage-art{display:flex;justify-content:center;border:1px solid var(--brand-line);padding:24px;margin:0}.journal-heritage-art img{width:min(100%,840px);max-height:480px;object-fit:contain}main .collection-art-graphic[src$="/logo.svg"]{height:95px;width:auto;max-width:100px}main .related-identity img{object-fit:contain;background:var(--brand-green)}
