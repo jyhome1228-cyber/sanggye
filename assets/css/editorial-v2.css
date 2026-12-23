@@ -325,3 +325,33 @@ main img[src$="/logo.svg"],main img[src*="/motif-"] {
   .sanggye-intro { display:none!important; animation:none; }
   .sanggye-intro img { animation:none; }
 }
+
+/* Open editorial composition: whitespace and imagery, not decorative rules. */
+.site-header,.site-footer,.footer-business,.footer-bottom,
+.heritage-masthead,.heritage-editorial,.home-collection,.heritage-story-identity,
+.heritage-belief-grid article,.journal-history article,.journal-news,.journal-design-logo,
+.journal-entry-copy,.journal-gallery-copy,.journal-copy,.journal-white,
+.reading-list,.reading-item,.reading-action,.collection-tile-copy,.collection-opening-signature,
+.collection-picture,.collection-art,.collection-art-pattern,.collection-art.collection-concept-art,
+.story-contents,.journal-nav,.detail-chapter-nav,.collection-category-nav,
+.product-release,.product-release-note,.editorial-product-related,.related-identity,
+.shop-hero,.contact-hero,.collection-gift-story,.page-status,.question-list,.question-list details,
+.contact-list article,.motif-print,.motif-print-art,.motif-print figcaption,
+.heritage-anniversary-label,.identity-bridge,.identity-bridge-motifs,.identity-bridge-motifs figure,
+.heritage-photo,.heritage-photo .heritage-photo-caption,
+.home-carousel .hero-photo .heritage-photo-caption { border:0; }
+.collection-art::before,.collection-art-pattern::before { display:none; }
+.journal-principles { background:transparent; padding:0; }
+.identity-bridge-motifs { background:transparent; gap:16px; }
+.text-link,.light-link,.closing-link,.shop-contact-link,.collection-link {
+  border:0; padding:8px 0 6px; text-decoration:none;
+}
+:is(.text-link,.light-link,.closing-link,.shop-contact-link,.collection-link):hover {
+  border:0; padding-bottom:6px; text-decoration:underline; text-underline-offset:5px;
+}
+.story-contents,.journal-nav,.detail-chapter-nav,.collection-category-nav {
+  padding-block:8px 20px;
+}
+.story-contents a:hover,.journal-nav a:hover,.detail-chapter-nav a:hover,.collection-category-nav a:hover {
+  text-decoration:underline; text-underline-offset:5px;
+}
