@@ -214,7 +214,7 @@ h3 { font-size:clamp(18px,1.55vw,23px); }
   --brand-ink:#f9faf6;
   --brand-muted:#dce8df;
   --brand-line:rgba(255,255,255,.24);
-  --header-height:200px;
+  --header-height:234px;
 }
 html,body { background:var(--brand-green); color:var(--brand-ink); }
 h1,h2,h3,.eyebrow,
@@ -239,7 +239,7 @@ h1,h2,h3,.eyebrow,
   gap:14px; height:auto; min-height:var(--header-height); padding:16px 0 9px;
 }
 .site-header .brand { height:auto; justify-self:center; align-self:center; flex:none; }
-.heritage-header .brand-logo { height:116px; width:auto; max-width:100%; }
+.heritage-header .brand-logo { height:150px; width:auto; max-width:100%; }
 .site-header .primary-nav {
   display:flex; flex-direction:row; align-items:center; justify-content:center;
   flex-wrap:wrap; gap:clamp(24px,3.2vw,52px); padding:0; margin:0;
@@ -288,14 +288,40 @@ main img[src$="/logo.svg"],main img[src*="/motif-"] {
   filter:brightness(0) invert(1);
 }
 @media(max-width:760px) {
-  :root { --header-height:164px; }
+  :root { --header-height:188px; }
   .site-header { padding-inline:12px; }
   .site-header .header-inner { gap:5px; padding:12px 0 6px; }
-  .heritage-header .brand-logo { height:100px; }
+  .heritage-header .brand-logo { height:124px; }
   .site-header .primary-nav { gap:4px clamp(9px,2.5vw,20px); }
   .site-header .primary-nav a { min-height:40px; font-size:clamp(11px,3.4vw,14px); }
 }
 @media(max-width:340px) {
   .site-header .primary-nav { gap:0 9px; }
   .site-header .primary-nav a { font-size:11px; }
+}
+
+/* A brief brand mark entrance, then a clean upward curtain reveal. */
+.sanggye-intro {
+  position:fixed; inset:0; z-index:9999; background:#164130;
+  display:grid; place-items:center; overflow:hidden; pointer-events:auto;
+  animation:sanggye-curtain 780ms cubic-bezier(.76,0,.24,1) 1040ms both;
+  will-change:transform;
+}
+.sanggye-intro img {
+  width:clamp(150px,17vw,224px); height:auto; filter:brightness(0) invert(1);
+  animation:sanggye-mark-pop 540ms cubic-bezier(.2,.85,.25,1.2) 80ms both;
+  will-change:transform,opacity;
+}
+@keyframes sanggye-mark-pop {
+  0% { transform:scale(.68); opacity:0; }
+  64% { transform:scale(1.045); opacity:1; }
+  100% { transform:scale(1); opacity:1; }
+}
+@keyframes sanggye-curtain {
+  0% { transform:translateY(0); visibility:visible; }
+  100% { transform:translateY(-103%); visibility:hidden; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sanggye-intro { display:none!important; animation:none; }
+  .sanggye-intro img { animation:none; }
 }
