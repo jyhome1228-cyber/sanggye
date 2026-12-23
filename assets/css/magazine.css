@@ -1,0 +1,39 @@
+/* Magazine — consistent with shared brand layout */
+.sg-magazine-page,.sg-magazine-article{background:#fff;color:#202020;letter-spacing:-.03em}
+main .mag-opening,main .mag-list,main .mag-related{width:var(--layout-width);margin-inline:auto}
+main .mag-opening{padding:44px 0 28px}
+main .mag-opening h1{font-size:28px;line-height:1.4;margin:0 0 9px;font-weight:650}
+main .mag-opening p{font-size:16px;line-height:1.7;margin:0;color:#444}
+main .mag-filter{display:flex;gap:25px;margin:0 0 24px;padding:0;border-bottom:1px solid #e1e5e3;align-items:center}
+main .mag-filter button{appearance:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:#545454;font:inherit;font-size:15px;padding:12px 0;cursor:pointer;white-space:nowrap}
+main .mag-filter button[aria-pressed=true]{color:#164130;border-color:#164130;font-weight:650}
+main .mag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 18px;align-items:start}
+main .mag-card[hidden]{display:none!important}
+main .mag-card{min-width:0;margin:0;background:#fff}
+main .mag-card>a{display:block;color:inherit;text-decoration:none}
+main .mag-card-image{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;transition:opacity .2s}
+main .mag-card>a:hover .mag-card-image{opacity:.86}
+main .mag-card-info{padding:13px 0 0}
+main .mag-category{margin:0 0 6px;color:#164130;font-size:13px;font-weight:650;line-height:1.5}
+main .mag-card h2{font-size:18px;font-weight:650;line-height:1.45;margin:0 0 7px;word-break:keep-all;overflow-wrap:break-word}
+main .mag-summary{font-size:14px;line-height:1.65;word-break:keep-all;color:#555;margin:0}
+main .mag-list{padding-bottom:70px}
+main .mag-article-heading,main .mag-prose{width:min(760px,var(--layout-width));margin:auto}
+main .mag-article-heading{padding:42px 0 25px}
+main .mag-back{display:inline-block;font-size:13px;color:#164130;margin-bottom:28px;text-decoration:underline;text-underline-offset:4px}
+main .mag-article-heading h1{font-size:28px;line-height:1.4;word-break:keep-all;margin:0 0 10px;font-weight:650}
+main .mag-article-lead{font-size:16px;line-height:1.75;margin:0;color:#555;word-break:keep-all}
+main .mag-hero{width:min(1050px,var(--layout-width));margin:0 auto 42px}
+main .mag-hero img,main .mag-body-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+main .mag-hero figcaption,main .mag-body-image figcaption{font-size:12px;line-height:1.5;padding-top:7px;color:#666}
+main .mag-prose section{margin:0 0 29px}
+main .mag-prose h2{font-size:20px;font-weight:650;line-height:1.5;margin:0 0 10px}
+main .mag-prose p{font-size:16px;line-height:1.9;word-break:keep-all;margin:0 0 14px;color:#333}
+main .mag-body-image{margin:30px 0 35px}
+main .mag-list-link{display:inline-block;color:#164130;border:1px solid #164130;padding:12px 18px;font-size:14px;text-decoration:none;margin:12px 0 50px}
+main .mag-related{padding:28px 0 70px;border-top:1px solid #e1e5e3}
+main .mag-related-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin:0 0 18px}
+main .mag-related-heading h2{font-size:23px;margin:0}
+main .mag-related-heading a{color:#164130;font-size:14px}
+@media(max-width:760px){main .mag-opening{padding:27px 0 18px}main .mag-opening h1,main .mag-article-heading h1{font-size:24px}main .mag-opening p,main .mag-article-lead{font-size:15px}main .mag-filter{gap:18px;margin-bottom:16px}main .mag-filter button{font-size:14px;padding:10px 0}main .mag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}main .mag-card-info{padding:9px 0 0}main .mag-card h2{font-size:15px;margin-bottom:5px}main .mag-category{font-size:12px;margin-bottom:5px}main .mag-summary{font-size:13px;line-height:1.5}main .mag-list{padding-bottom:42px}main .mag-article-heading{padding:25px 0 18px}main .mag-back{margin-bottom:18px}main .mag-hero{margin-bottom:26px}main .mag-prose p{font-size:15px;line-height:1.85}main .mag-prose h2{font-size:18px}main .mag-prose section{margin-bottom:23px}main .mag-related{padding:24px 0 44px}main .mag-related-heading h2{font-size:20px}main .mag-related .mag-card:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){main .mag-card-image{transition:none}}
