@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://jyhome1228-cyber.github.io/sanggye/'
 PAGES = ['index.html', 'story/index.html', 'products/index.html',
          'products/detail/index.html', 'archive/index.html', 'shop/index.html',
-         'contact/index.html']
+         'contact/index.html', 'magazine/index.html',
+         'magazine/sanggye-1977/index.html', 'magazine/bus-office/index.html',
+         'magazine/making-tissue/index.html', 'magazine/from-workshop/index.html',
+         'magazine/new-brand-design/index.html', 'magazine/everyday-life/index.html']
 errors = []
 
 class Document(HTMLParser):
@@ -85,6 +88,12 @@ for path, doc in docs.items():
     for tag, attrs in doc.tags:
         if tag == 'img' and 'alt' not in attrs:
             fail(path, 'Image missing alt: ' + str(attrs.get('src')))
+        if attrs.get('srcset'):
+            for candidate in attrs['srcset'].split(','):
+                raw_candidate = candidate.strip().split()[0]
+                local_candidate = local_target(urljoin(url_for(path), raw_candidate))
+                if local_candidate and not local_candidate[0].is_file():
+                    fail(path, f'Missing srcset destination: {raw_candidate}')
         for key in ['href', 'src']:
             raw = attrs.get(key)
             if raw is None or raw.startswith(('mailto:', 'tel:', 'data:', 'https://cdn.')):
@@ -134,7 +143,7 @@ for path in ['404.html', 'admin/index.html']:
 sitemap = ET.parse(ROOT / 'sitemap.xml')
 locations = [e.text for e in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 if set(locations) != {url_for(path) for path in PAGES} or len(locations) != len(PAGES):
-    fail('sitemap.xml', 'Expected exactly the seven canonical public routes')
+    fail('sitemap.xml', 'Expected exactly the canonical public routes')
 for path in (ROOT / 'assets/css').glob('*.css'):
     for raw in re.findall(r'url\(\s*[\'"]?([^\)\'"\s]+)', path.read_text()):
         if raw.startswith(('data:', 'http:', 'https:')):
@@ -150,3 +159,4 @@ if errors:
     print('\n'.join(errors))
     sys.exit(1)
 print(f'PASS: {len(all_pages)} pages, {checked_links} local destinations, anchors, metadata, sitemap and sharing image')
+

@@ -646,3 +646,36 @@ main .sg-magazine-empty{width:var(--layout-width);margin:0 auto;padding:48px 0 1
   .site-header.heritage-header .primary-nav a{font-size:clamp(13px,3.7vw,15.67px);min-height:40px;white-space:nowrap}
 }
 @media(max-width:350px){.site-header.heritage-header .primary-nav{gap:6px}.site-header.heritage-header .primary-nav a{font-size:13px}}
+
+
+/* QA refinement: keep the existing brand identity and grid. */
+main :focus-visible, .site-footer a:focus-visible { outline:2px solid var(--brand-green); outline-offset:4px; }
+main .heritage-band :focus-visible { outline-color:#fff; }
+main .sg-catalog-blank {
+  display:grid; place-items:center; padding:12px; background:#f8f9f8; color:#5d685f;
+}
+main .sg-catalog-blank span { font-size:13px; line-height:1.5; text-align:center; }
+main .sg-catalog-card-link { display:block; color:inherit; text-decoration:none; }
+main .sg-catalog-card-link:hover .sg-catalog-blank { border-color:var(--brand-green); }
+main .sg-catalog-detail { display:inline-flex; align-items:center; min-height:36px; color:var(--brand-green); font-size:13px; text-decoration:underline; text-underline-offset:4px; }
+main .sg-catalog-release { display:flex; align-items:center; justify-content:space-between; gap:16px 30px; border-top:1px solid var(--brand-line); margin-top:36px; padding-top:22px; }
+main .sg-catalog-release h2 { font-size:18px; margin:0 0 4px; }
+main .sg-catalog-release p { font-size:14px; line-height:1.65; margin:0; color:var(--brand-muted); }
+main .sg-catalog-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; }
+main .sg-catalog-actions a { min-height:44px; display:inline-flex; align-items:center; white-space:nowrap; }
+main .contact-channel, .footer-business a { overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  /* Keep the complete emblem on arrival; only the menu remains sticky after scrolling. */
+  html { scroll-padding-top:70px; }
+  .site-header.heritage-header { top:calc(58px - var(--header-height)); }
+  .site-header.heritage-header .primary-nav a { min-height:44px; }
+  .site-header.heritage-header .primary-nav { gap:clamp(6px,2vw,14px); }
+  main .sg-catalog-detail { min-height:44px; }
+  main .sg-catalog-release { align-items:flex-start; flex-direction:column; margin-top:24px; padding-top:18px; gap:6px; }
+  main .sg-catalog-blank span { font-size:12px; }
+  .footer-nav a { min-height:44px; }
+}
+@media(max-width:350px) {
+  .site-header.heritage-header .primary-nav { gap:5px; }
+  .site-header.heritage-header .primary-nav a { font-size:12px; }
+}

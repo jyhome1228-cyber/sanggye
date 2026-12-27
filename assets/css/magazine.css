@@ -35,5 +35,15 @@ main .mag-related{padding:28px 0 70px;border-top:1px solid #e1e5e3}
 main .mag-related-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin:0 0 18px}
 main .mag-related-heading h2{font-size:23px;margin:0}
 main .mag-related-heading a{color:#164130;font-size:14px}
-@media(max-width:760px){main .mag-opening{padding:27px 0 18px}main .mag-opening h1,main .mag-article-heading h1{font-size:24px}main .mag-opening p,main .mag-article-lead{font-size:15px}main .mag-filter{gap:18px;margin-bottom:16px}main .mag-filter button{font-size:14px;padding:10px 0}main .mag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}main .mag-card-info{padding:9px 0 0}main .mag-card h2{font-size:15px;margin-bottom:5px}main .mag-category{font-size:12px;margin-bottom:5px}main .mag-summary{font-size:13px;line-height:1.5}main .mag-list{padding-bottom:42px}main .mag-article-heading{padding:25px 0 18px}main .mag-back{margin-bottom:18px}main .mag-hero{margin-bottom:26px}main .mag-prose p{font-size:15px;line-height:1.85}main .mag-prose h2{font-size:18px}main .mag-prose section{margin-bottom:23px}main .mag-related{padding:24px 0 44px}main .mag-related-heading h2{font-size:20px}main .mag-related .mag-card:last-child{display:none}}
+@media(max-width:760px){main .mag-opening{padding:27px 0 18px}main .mag-opening h1,main .mag-article-heading h1{font-size:24px}main .mag-opening p,main .mag-article-lead{font-size:15px}main .mag-filter{gap:18px;margin-bottom:16px}main .mag-filter button{font-size:14px;padding:10px 0}main .mag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}main .mag-card-info{padding:9px 0 0}main .mag-card h2{font-size:15px;margin-bottom:5px}main .mag-category{font-size:12px;margin-bottom:5px}main .mag-summary{font-size:13px;line-height:1.5}main .mag-list{padding-bottom:42px}main .mag-article-heading{padding:25px 0 18px}main .mag-back{margin-bottom:18px}main .mag-hero{margin-bottom:26px}main .mag-prose p{font-size:15px;line-height:1.85}main .mag-prose h2{font-size:18px}main .mag-prose section{margin-bottom:23px}main .mag-related{padding:24px 0 44px}main .mag-related-heading h2{font-size:20px}main .mag-related .mag-card:last-child{display:block}}
 @media(prefers-reduced-motion:reduce){main .mag-card-image{transition:none}}
+
+/* Keep headlines readable and preserve access to every related article. */
+main .mag-filter button { min-height:44px; }
+main .mag-card>a:focus-visible { outline:2px solid #164130; outline-offset:4px; }
+@media(max-width:480px){
+  main .mag-filter{gap:clamp(10px,4vw,18px);flex-wrap:wrap}
+  main .mag-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+  main .mag-card h2{font-size:17px}
+  main .mag-summary{font-size:14px;line-height:1.65}
+}
