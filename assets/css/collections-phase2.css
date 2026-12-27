@@ -1,0 +1,37 @@
+/* Phase 2: scoped collection layouts, retaining the established brand design. */
+main .sg-phase2-home{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+main .sg-phase2-home .collection-tile{min-width:0}
+.sg-phase2-card-art{display:block;position:relative;min-width:0;aspect-ratio:1.5;overflow:hidden;background:#fff;border:1px solid var(--brand-line);color:var(--brand-green);text-decoration:none}
+.sg-phase2-card-art>img{display:block;width:100%;height:100%;object-fit:cover}
+.sg-phase2-art-note{position:absolute;bottom:0;left:0;right:0;padding:7px 10px;background:#fff;color:var(--brand-green);font-size:11px;line-height:1.4}
+.sg-capsule-art{height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);padding:clamp(12px,3vw,40px);color:var(--brand-green);background:#fff;min-width:0}
+.sg-capsule-art>img{display:block;width:24%;max-width:100px;height:auto;object-fit:contain}
+.sg-capsule-art>div{display:flex;min-width:0;flex-direction:column;gap:6px}
+.sg-capsule-art>div>span{font-size:clamp(9px,1.1vw,12px);font-weight:600;line-height:1.4}
+.sg-capsule-art strong{font-size:clamp(20px,3vw,36px);line-height:1.1;letter-spacing:-.04em;white-space:nowrap;font-weight:650}
+.sg-phase2-card-art .sg-capsule-art{padding-bottom:34px}
+.sg-phase2-card-art .sg-capsule-art strong{font-size:clamp(17px,2vw,28px)}
+.sg-phase2-nav{display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid var(--brand-line);padding:6px 0 14px}
+.sg-phase2-nav a{font-size:14px;color:var(--brand-green);font-weight:600;text-decoration:none;padding:6px 0}
+.sg-phase2-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.sg-phase2-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px);padding:42px 0;border-bottom:1px solid var(--brand-line);scroll-margin-top:calc(var(--header-height) + 28px)}
+.sg-phase2-capsule-frame{display:flex;flex-direction:column;min-width:0;aspect-ratio:1.5;border:1px solid var(--brand-line);background:#fff;justify-content:center}
+.sg-phase2-capsule-frame .sg-capsule-art{flex:1;min-height:0}
+.sg-phase2-capsule-frame>p,.sg-concept-photo figcaption{font-size:12px;color:var(--brand-muted);padding:8px 12px;margin:0;line-height:1.5}
+.sg-concept-photo{margin:0;min-width:0;border:1px solid var(--brand-line)}
+.sg-concept-photo>img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;height:auto}
+.sg-phase2-copy{min-width:0}
+.sg-phase2-copy h2{font-size:var(--sg-section-title);line-height:1.4;font-weight:650;margin:0 0 12px}
+.sg-phase2-copy>p:not(.eyebrow){font-size:15px;line-height:1.75;margin:0 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.sg-phase2-spec{margin:16px 0;border-top:1px solid var(--brand-line)}
+.sg-phase2-spec>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;border-bottom:1px solid var(--brand-line);padding:10px 0;font-size:14px;line-height:1.55}
+.sg-phase2-spec dt{font-weight:600;color:var(--brand-green)}
+.sg-phase2-spec dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.sg-phase2-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.sg-phase2-options>div{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--brand-line);color:var(--brand-green)}
+.sg-phase2-options strong{font-size:22px;font-weight:650}
+.sg-phase2-options span{font-size:12px}
+.sg-phase2-copy>p.sg-phase2-disclaimer{font-size:12px;color:var(--brand-muted)}
+.sg-phase2-copy .text-link{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;white-space:normal}
+@media(max-width:760px){main .sg-phase2-home{grid-template-columns:1fr;gap:22px}.sg-phase2-feature{grid-template-columns:minmax(0,1fr);gap:16px;padding:28px 0}.sg-phase2-nav{gap:4px 14px}.sg-phase2-nav a{font-size:13px}.sg-phase2-copy>p:not(.eyebrow){font-size:14px}.sg-phase2-copy>p.sg-phase2-disclaimer{font-size:12px}.sg-phase2-card-art .sg-capsule-art strong{font-size:clamp(22px,7vw,34px)}.sg-capsule-art strong{font-size:clamp(22px,7vw,34px)}.sg-phase2-copy h2{font-size:21px}.sg-phase2-spec>div{grid-template-columns:60px minmax(0,1fr);font-size:13px}}
+@media(min-width:761px) and (max-width:1000px){main .sg-phase2-home{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sg-phase2-card-art .sg-capsule-art{padding-inline:8px;gap:8px}.sg-phase2-card-art .sg-capsule-art>div>span{font-size:9px}}
