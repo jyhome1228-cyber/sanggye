@@ -57,6 +57,27 @@ main.contact-page .sg-contact-layout{width:var(--layout-width);max-width:var(--c
 </style>
 <link rel="stylesheet" href="../assets/css/finish-rounding.css?v=20261228-r2">
 <link rel="stylesheet" href="../assets/css/site-frame.css?v=welcome1228b">
+<style>
+.sg-category{min-width:0;align-self:start}
+.sg-picker{position:relative;margin-top:8px;font-size:15px;font-weight:400}
+#main .sg-picker #category-trigger{min-height:52px;border-radius:6px}
+.sg-picker button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;background:#fff;color:#202020;border:1px solid #cfd8d2;border-radius:6px;font:inherit;letter-spacing:inherit;text-align:left;padding:0 16px 0 12px;cursor:pointer}
+.sg-picker button[data-empty]{color:#696f6c}
+.sg-picker button:after{content:"";width:8px;height:8px;border:solid #164130;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.sg-picker button[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.sg-picker button:is(:hover,:focus-visible,[aria-expanded=true]){border-color:#164130;box-shadow:0 0 0 2px #16413012}
+.sg-picker button[aria-invalid=true]{border-color:#a42825}
+.sg-category small{color:#a42825;font-size:13px}
+.sg-options{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;padding:5px;background:#fff;border:1px solid #cfd8d2;border-radius:6px;box-shadow:0 8px 24px #14392914;overflow:auto;overscroll-behavior:contain}
+.sg-options.above{top:auto;bottom:calc(100% + 6px)}
+.sg-options [role=option]{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px;cursor:pointer;border-radius:4px}
+.sg-options [aria-selected=true]{color:#164130;font-weight:650;background:#eaf3ee}
+.sg-options [aria-selected=true]:after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-right:3px}
+.sg-options .active{background:#eff5f2;color:#164130}
+@media(hover:hover){.sg-options [role=option]:hover{background:#eff5f2;color:#164130}}
+@media(max-width:760px){.sg-picker{font-size:16px}.sg-options{position:static;margin-top:6px;box-shadow:none}.sg-options [role=option]{min-height:48px}}
+@media(prefers-reduced-motion:no-preference){.sg-picker button:after{transition:transform .18s}.sg-options:not([hidden]){animation:sg-open .16s ease-out}@keyframes sg-open{from{opacity:0}}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a><header class="site-header heritage-header"><div class="header-inner"><a class="brand" href="../" aria-label="1977 상계동 화장지 홈"><img class="brand-logo" src="../assets/images/logo.svg" alt="1977 상계동 화장지" width="132" height="150"></a><nav id="primary-nav" class="primary-nav" aria-label="주요 메뉴"><a href="../story/">브랜드 소개</a><a href="../archive/">상계동 기록</a><a href="../products/">제품 안내</a><a href="../magazine/">매거진</a><a href="../contact/" aria-current="page">문의</a></nav></div></header>
@@ -71,7 +92,12 @@ main.contact-page .sg-contact-layout{width:var(--layout-width);max-width:var(--c
 <label>회사 / 기관명<input name="company" maxlength="120" autocomplete="organization" placeholder="선택 입력"></label>
 <label>연락처 <span class="sg-required">*</span><input type="tel" name="phone" required maxlength="40" autocomplete="tel" placeholder="010-0000-0000"></label>
 <label>이메일 <span class="sg-required">*</span><input type="email" name="email" required maxlength="160" autocomplete="email" placeholder="example@email.com"></label>
-<label>문의 구분 <span class="sg-required">*</span><select name="category" required><option value="">선택해 주세요</option><option>제품 문의</option><option>납품 / 구매 문의</option><option>배송 / 거래 문의</option><option>기타 문의</option></select></label>
+<div class="sg-category"><label id="category-label" for="category">문의 구분 <span class="sg-required">*</span></label><select id="category" name="category" required><option value="">선택해 주세요</option><option>제품 문의</option><option>납품 / 구매 문의</option><option>배송 / 거래 문의</option><option>기타 문의</option></select>
+<div class="sg-picker" hidden>
+<button id="category-trigger" type="button" role="combobox" aria-labelledby="category-label" aria-controls="category-list" aria-expanded="false" aria-required="true" aria-describedby="category-error"></button>
+<div id="category-list" class="sg-options" role="listbox" aria-labelledby="category-label" hidden></div>
+</div>
+<small id="category-error" hidden>문의 구분을 선택해 주세요.</small></div>
 <label>관련 제품<input name="product" maxlength="160" placeholder="제품명 또는 컬렉션명"></label>
 <label class="sg-inquiry-wide">제목 <span class="sg-required">*</span><input name="subject" required maxlength="180" placeholder="문의 제목을 입력해 주세요"></label>
 <label class="sg-inquiry-wide">문의 내용 <span class="sg-required">*</span><textarea name="message" required maxlength="5000" rows="7" placeholder="문의하실 내용을 자세하게 남겨주세요."></textarea></label>
@@ -96,6 +122,103 @@ main.contact-page .sg-contact-layout{width:var(--layout-width);max-width:var(--c
   <div class="foot-note"><span>© <span data-year>2026</span> 1977 SANGGYE</span><a href="https://tp1977.com/" target="_blank" rel="noopener noreferrer">태평제지 공식 홈페이지<span class="sr-only"> (새 창)</span></a></div>
 </div>
 </footer>
+<script>
+(() => {
+  const form=document.getElementById('sg-inquiry'), field=form.elements.category;
+  const picker=document.querySelector('.sg-picker'), trigger=picker.querySelector('button');
+  const list=picker.querySelector('[role=listbox]'), error=document.getElementById('category-error');
+  const mobile=matchMedia('(max-width:760px)');
+  let active=-1;
+  function close(){
+    list.hidden=true;
+    trigger.setAttribute('aria-expanded','false');
+    trigger.removeAttribute('aria-activedescendant');
+    list.children[active]?.classList.remove('active');
+    active=-1;
+  }
+  function sync(){
+    close();
+    trigger.textContent=field.selectedOptions[0]?.text || '선택해 주세요';
+    trigger.toggleAttribute('data-empty',!field.value);
+    error.hidden=true;
+    trigger.removeAttribute('aria-invalid');
+    list.replaceChildren(...Array.from(field.options).slice(1).map((option,i)=>{
+      const row=document.createElement('div');
+      row.id='sg-choice-'+i;
+      row.textContent=option.text;
+      row.setAttribute('role','option');
+      row.setAttribute('aria-selected',String(option.selected));
+      return row;
+    }));
+  }
+  function position(){
+    if(list.hidden)return;
+    const r=trigger.getBoundingClientRect(), below=innerHeight-r.bottom-16, above=r.top-116;
+    list.classList.toggle('above',!mobile.matches && below<list.scrollHeight+2 && above>below);
+    list.style.maxHeight=mobile.matches?'none':Math.max(110,Math.max(above,below))+'px';
+  }
+  function highlight(i){
+    list.children[active]?.classList.remove('active');
+    active=Math.max(0,Math.min(i,list.children.length-1));
+    const row=list.children[active];
+    row.classList.add('active');
+    trigger.setAttribute('aria-activedescendant',row.id);
+    row.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  function open(){
+    list.hidden=false;
+    trigger.setAttribute('aria-expanded','true');
+    position();
+    if(field.value)highlight(field.selectedIndex-1);
+    if(mobile.matches && trigger.getBoundingClientRect().bottom>innerHeight-110)
+      trigger.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  function choose(i){
+    field.selectedIndex=i+1;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+    field.dispatchEvent(new Event('change',{bubbles:true}));
+    trigger.focus({preventScroll:true});
+  }
+  trigger.onclick=()=>list.hidden?open():close();
+  list.onmousedown=e=>e.preventDefault();
+  list.onclick=e=>{
+    const item=e.target.closest('[role=option]');
+    if(item)choose(Array.from(list.children).indexOf(item));
+  };
+  trigger.onkeydown=e=>{
+    const key=e.key;
+    if(key==='Tab'){close();return}
+    if(key==='Escape'){close();return}
+    if(key==='Enter'||key===' '){
+      e.preventDefault();
+      if(list.hidden)open();else if(active>=0)choose(active);else close();
+      return;
+    }
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(key))return;
+    e.preventDefault();
+    if(list.hidden)open();
+    highlight(key==='Home'?0:key==='End'?list.children.length-1:active+(key==='ArrowDown'?1:-1));
+  };
+  for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+    if(!list.hidden&&!picker.contains(e.target))close();
+  });
+  window.addEventListener('resize',position);
+  field.addEventListener('invalid',e=>{
+    e.preventDefault();
+    trigger.setAttribute('aria-invalid','true');
+    error.hidden=false;
+    if(form.querySelector(':invalid')===field)trigger.focus();
+  });
+  field.addEventListener('change',sync);
+  form.addEventListener('reset',()=>queueMicrotask(sync));
+  new MutationObserver(sync).observe(field,{childList:true});
+  window.addEventListener('pageshow',sync);
+  sync();
+  field.style.display='none';
+  picker.hidden=false;
+  document.getElementById('category-label').htmlFor=trigger.id;
+})();
+</script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
 import { getFirestore,addDoc,collection,serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js';
