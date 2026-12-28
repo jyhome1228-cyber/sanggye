@@ -130,3 +130,63 @@ body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--titl
 #main :is(img:not([src$="logo.svg"],.ed-history>img),.ed-mark,.p5-art,.p5-illustration,.sg-capsule-art,.sg-phase2-capsule-frame,.sg-concept-photo,.sg-status-art,.detail-related-grid figure){
  border-radius:var(--photo-radius)!important;
 }
+
+/* Shared footer, aligned to the header and page margins. */
+body .site-footer.heritage-footer{background:#f7f9f7;color:#164130;padding:0;border-top:1px solid #dce4de;letter-spacing:-.03em}
+.foot-wrap{width:var(--frame-width);margin:auto;padding:40px 0 22px}
+.foot-wrap :is(.foot-head,.foot-details,.foot-note){display:flex;align-items:center;justify-content:space-between;gap:24px}
+.foot-head{padding-bottom:30px;border-bottom:1px solid #d3dfd7}
+.foot-brand{display:inline-flex;align-items:center;gap:20px;font-size:16px;font-weight:600;line-height:1.5}
+.foot-brand img{width:auto;height:70px}
+.foot-wrap .footer-nav{max-width:none;display:flex;align-items:center;gap:clamp(20px,2.5vw,40px);flex-flow:row nowrap}
+.foot-wrap .footer-nav a{font-size:15px;white-space:nowrap;font-weight:550;min-height:44px;letter-spacing:-.035em}
+.foot-wrap a{color:inherit}
+.foot-wrap a:hover:not(.foot-brand){text-decoration:underline;text-underline-offset:5px}
+.foot-details{padding:26px 0 20px;font-size:14px;color:#424f47;line-height:1.7}
+.foot-firm p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:20px;margin:0}
+.foot-firm strong{color:#164130;font-size:15px;font-weight:650}
+.foot-firm address{margin-top:6px;font-style:normal;word-break:keep-all}
+.foot-reach{display:flex;flex-direction:column;align-items:flex-end;color:#164130;font-size:15px;font-weight:550;line-height:2}
+.foot-note{font-size:13px;color:#526458;line-height:1.6}
+.foot-note>span{font-size:12px;letter-spacing:.015em}
+.foot-note a{display:flex;align-items:center;min-height:36px;font-weight:550}
+@media(max-width:760px){
+ .foot-wrap{padding:30px 0 16px}
+ .foot-wrap :is(.foot-head,.foot-details){flex-direction:column;align-items:flex-start;gap:14px}
+ .foot-head{padding-bottom:8px}
+ .foot-brand{font-size:15px;gap:16px}
+ .foot-brand img{height:60px}
+ .foot-wrap .footer-nav{width:100%;justify-content:space-between;gap:0}
+ .foot-wrap .footer-nav a{font-size:clamp(13px,3.65vw,15px)}
+ .foot-details{padding:20px 0 12px}
+ .foot-firm p{column-gap:14px;row-gap:3px}
+ .foot-firm p span{white-space:nowrap}
+ .foot-firm address{margin-top:3px}
+ .foot-reach{flex-direction:row;flex-wrap:wrap;gap:0 18px;align-items:center;font-size:14px}
+ .foot-reach a,.foot-note a{display:inline-flex;align-items:center;min-height:44px}
+ .foot-wrap .foot-note{border-top:1px solid #dce4de;padding-top:6px;gap:6px;flex-wrap:wrap}
+ #main :is(h1,h2,h3,p,dd,figcaption,summary){word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+ #main :is(h1,h2,h3,.mag-article-lead,.mag-opening p,.p5-archive-opening p,.intro,.mag-summary,.paper-lead p,.sg-contact-info>p,.range p){text-wrap:balance}
+ #main :is(.mag-card .mag-category,figcaption,.p5-photo figcaption,.sg-inquiry-heading p,.mag-body-image figcaption){font-size:13px;line-height:1.6}
+ #main :is(.mag-summary,.ed-grid span,.archive-values dd,.p5-record-copy p){font-size:14px;line-height:1.75}
+ #main :is(.mag-prose p,.ed-about section p,.p5-copy p,.p5-head>p,.paper-answers details>div){font-size:15px;line-height:1.85}
+ #main :is(.ed-about h2,.ed-products h2,.ed-journal h2,.p5-chapter h2,.p5-head h2){font-size:20px;line-height:1.45}
+ #main .mag-prose h2{font-size:19px;line-height:1.5}
+ #main .mag-card h2{font-size:18px;line-height:1.48}
+ .edition #main :is(.ed-cover h1,.ed-history h2){font-size:clamp(24px,6.8vw,28px);line-height:1.36}
+ .edition #main :is(.ed-copy,.ed-history,.ed-products) p{line-height:1.78;text-wrap:balance}
+ #main .sg-inquiry-fields label{font-size:14px}
+}
+@media(max-width:355px){
+ .foot-firm,.foot-reach{font-size:13px}
+ .foot-reach{column-gap:12px}
+ .foot-note>span{font-size:11.5px}
+ .foot-note a{font-size:12px}
+ #main .sg-type-grid label{font-size:13px;letter-spacing:-.05em}
+}
+@media(min-width:761px) and (max-width:980px){
+ #main .sg-contact-direct>div{display:block;padding:12px 0}
+ #main .sg-contact-direct dt{margin-bottom:5px}
+ #main .sg-contact-direct dd{font-size:15px}
+ #main .mag-article-lead{text-wrap:balance}
+}
