@@ -1,0 +1,11 @@
+/* Shared finish: consistent 12px corner radius for media, contained panels and interactive controls. Full-width brand bands, header, footer and logos retain their geometry. */
+:root{--sg-radius:12px}
+main img:not(.brand-logo){border-radius:var(--sg-radius)}
+main :is(.sg-capsule-art,.sg-phase2-card-art,.sg-concept-photo,.sg-phase2-capsule-frame,.sg-status-art,.p5-art,.p5-illustration,.p5-band,.p5-timeline article,.sg-catalog-release,.product-release,.product-release-note,.page-status,.detail-related-grid figure,.identity-bridge-motifs figure,.question-list details,.sg-phase2-options>div){border-radius:var(--sg-radius)!important}
+main :is(.sg-phase2-card-art,.sg-capsule-art,.sg-status-art,.p5-art,.detail-related-grid figure){overflow:hidden}
+main :is(.hero-cta,.hero-secondary,.editorial-product-button,.mag-filter button,.hero-transport button,.sg-inquiry-actions button,.sg-type-grid label){border-radius:var(--sg-radius)!important}
+main .sg-inquiry-fields :is(input,select,textarea){border-radius:var(--sg-radius)!important}
+main :is(.hero-photo img,.origin-scene-frame img,.journal-gallery-media img,.p5-photo img,.final-detail-photo img,.heritage-photo img,.mag-card-image,.mag-hero img,.mag-body-image img,.sg-concept-photo img){border-radius:var(--sg-radius)!important}
+main .sg-capsule-art img,main .p5-emblem img,main .related-identity img,main .p5-pattern img{border-radius:0}
+main .p5-controller{border-radius:var(--sg-radius)}
+@media(max-width:760px){main .sg-phase2-card-art{overflow:hidden}}
