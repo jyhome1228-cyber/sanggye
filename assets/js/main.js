@@ -95,7 +95,7 @@
       ".ed-history .ed-wrap,.ed-products,.ed-grid a,.ed-about section," +
       ".p5-chapter,.p5-record,.archive-principles,.p5-art-card,.p5-motif,.p5-timeline,.p5-news," +
       ".catalog .range section,.editorial-product-story,.editorial-product-heritage,.editorial-product-info,.detail-related-grid," +
-      ".mag-card,.mag-prose section,.purchase-questions,.shop-contact,.sg-inquiry-actions"
+      ".mag-card,.mag-prose section,.paper-questions,.paper-buy ~ .paper-tail,.sg-inquiry-actions"
     );
     blocks.forEach(item => {
       if (item.getBoundingClientRect().top >= innerHeight - 12) observer.observe(item);
