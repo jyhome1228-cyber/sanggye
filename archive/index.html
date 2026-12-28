@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"><link rel="stylesheet" href="../assets/css/style.css?v=20261215-concept">
-<link rel="stylesheet" href="../assets/css/editorial-v2.css?v=20261227-qa1"><script src="../assets/js/main.js?v=motion1228" defer></script><link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+<html lang="ko"><head><meta charset="utf-8">
+<script>
+if (location.protocol === "http:" && /^(www\.)?1977sanggye\.com$/.test(location.hostname)) {
+  location.replace("https://1977sanggye.com" + location.pathname + location.search + location.hash);
+}
+</script>
+<link rel="preload" as="image" href="../assets/images/logo.svg">
+<script>
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash && location.protocol !== "http:") {
+    const firstVisit = !sessionStorage.getItem("sg-welcome-v2");
+    document.documentElement.classList.add(firstVisit ? "sg-arrival" : "sg-return");
+    sessionStorage.setItem("sg-welcome-v2", "1");
+  }
+} catch (_) {}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"><link rel="stylesheet" href="../assets/css/style.css?v=20261215-concept">
+<link rel="stylesheet" href="../assets/css/editorial-v2.css?v=20261227-qa1"><script src="../assets/js/main.js?v=welcome1228" defer></script><link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
 <title>상계동 기록 | 1977 상계동 화장지</title>
 <meta name="theme-color" content="#164130">
 <meta name="description" content="1977년 상계동 창업과 버스 사무실, 생활문화, 제조의 기억과 브랜드 철학과 디자인을 주제별로 기록합니다.">
@@ -157,7 +173,7 @@ main.p5-archive .archive-rail a{flex:0 0 auto;min-height:44px;margin:0;padding:8
 @media(max-width:760px){main.p5-archive{--archive-sticky-top:58px;--p5-space:35px;--p5-gap:18px}main.p5-archive .p5-archive-opening{padding:26px 0 18px}main.p5-archive .p5-archive-opening .p5-head{grid-template-columns:1fr;gap:10px}main.p5-archive h2{font-size:21px}main.p5-archive h3{font-size:17px}main.p5-archive .archive-chapters>section:first-child{padding-top:24px}main.p5-archive .p5-chapter.p5-copyfirst .p5-photo,main.p5-archive .p5-chapter.p5-copyfirst .p5-copy{grid-column:1;grid-row:auto}main.p5-archive .archive-principles{grid-template-columns:1fr;gap:18px;padding:25px 0 18px}main.p5-archive .archive-values>div{grid-template-columns:60px minmax(0,1fr);padding:11px 0;gap:8px}main.p5-archive .archive-values dt{font-size:15px}main.p5-archive .archive-values dd{font-size:14px}main.p5-archive .p5-records{gap:22px}}
 @media(prefers-reduced-motion:reduce){main.p5-archive .archive-rail{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="../assets/css/site-frame.css?v=footer1228">
+<link rel="stylesheet" href="../assets/css/site-frame.css?v=welcome1228">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>

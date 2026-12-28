@@ -1,22 +1,27 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-
-
+<meta charset="utf-8">
 <script>
-(function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  try { if (sessionStorage.getItem('sanggye-intro-seen-v1')) return; sessionStorage.setItem('sanggye-intro-seen-v1','1'); } catch (_) {}
-  document.documentElement.classList.add('sanggye-intro-playing');
-})();
+if (location.protocol === "http:" && /^(www\.)?1977sanggye\.com$/.test(location.hostname)) {
+  location.replace("https://1977sanggye.com" + location.pathname + location.search + location.hash);
+}
 </script>
+<link rel="preload" as="image" href="./assets/images/logo.svg">
+<script>
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash && location.protocol !== "http:") {
+    const firstVisit = !sessionStorage.getItem("sg-welcome-v2");
+    document.documentElement.classList.add(firstVisit ? "sg-arrival" : "sg-return");
+    sessionStorage.setItem("sg-welcome-v2", "1");
+  }
+} catch (_) {}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <link rel="stylesheet" href="./assets/css/style.css?v=20261215-concept">
-<link rel="stylesheet" href="./assets/css/editorial-v2.css?v=20261227-qa1"><script src="./assets/js/main.js?v=motion1228" defer></script>
+<link rel="stylesheet" href="./assets/css/editorial-v2.css?v=20261227-qa1"><script src="./assets/js/main.js?v=welcome1228" defer></script>
 <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg">
 <title>1977 상계동 화장지 | 1977년의 진심을, 2027년의 일상에</title>
 <meta name="theme-color" content="#164130">
@@ -49,22 +54,9 @@
 
 <link rel="stylesheet" href="./assets/css/finish-rounding.css?v=20261228-r2">
 <link rel="stylesheet" href="./assets/css/sanggye-edition.css?v=photo1228">
-<link rel="stylesheet" href="./assets/css/site-frame.css?v=footer1228">
+<link rel="stylesheet" href="./assets/css/site-frame.css?v=welcome1228">
 </head>
 <body class="edition">
-<div id="sanggye-intro" class="sanggye-intro" aria-hidden="true" hidden><img src="./assets/images/logo.svg" width="180" height="204" alt="" fetchpriority="high"></div>
-<script>
-(function(){
-  var intro=document.getElementById('sanggye-intro');
-  if(!document.documentElement.classList.contains('sanggye-intro-playing')) { intro.remove(); return; }
-  intro.hidden=false;
-  var end=function(){ document.documentElement.classList.remove('sanggye-intro-playing'); intro.remove(); };
-  intro.addEventListener('animationend',function(e){if(e.target===intro)end();});
-  window.setTimeout(end,2400);
-  window.addEventListener('keydown',end,{once:true});
-  intro.addEventListener('click',end,{once:true});
-})();
-</script>
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header heritage-header"><div class="header-inner"><a class="brand" href="./" aria-label="1977 상계동 화장지 홈"><img class="brand-logo" src="./assets/images/logo.svg" alt="1977 상계동 화장지" width="132" height="150"></a><nav id="primary-nav" class="primary-nav" aria-label="주요 메뉴"><a href="./story/">브랜드 소개</a><a href="./archive/">상계동 기록</a><a href="./products/">제품 안내</a><a href="./magazine/">매거진</a><a href="./contact/">문의</a></nav></div></header>
 <main id="main" tabindex="-1">

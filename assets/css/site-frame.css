@@ -99,9 +99,9 @@ body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--titl
 }
 
 /* Two dots with generous touch targets, outside the photograph. */
-.ed-frame .ed-pager:not([hidden]){position:static;background:transparent;justify-content:center;gap:0;height:48px;padding-top:8px}
-.ed-frame>img:nth-of-type(2){height:calc(100% - 48px)}
-.ed-frame .ed-pager button{display:grid;place-items:center;width:32px;height:44px;background:transparent;border:0;padding:0}
+.ed-frame .ed-pager:not([hidden]){position:static;background:transparent;justify-content:center;gap:0;height:52px;padding-top:8px}
+.ed-frame>img:nth-of-type(2){height:calc(100% - 52px)}
+.ed-frame .ed-pager button{display:grid;place-items:center;width:44px;height:44px;background:transparent;border:0;padding:0}
 .ed-frame .ed-pager button:after{content:"";width:8px;height:8px;border-radius:50%;background:#bdc9c2;transition:background .18s}
 .ed-frame .ed-pager button[aria-pressed=true]:after,.ed-frame .ed-pager button:hover:after{background:#164130}
 #main .archive-chapters #scenes .p5-head{margin-bottom:36px}
@@ -189,4 +189,43 @@ body .site-footer.heritage-footer{background:#f7f9f7;color:#164130;padding:0;bor
  #main .sg-contact-direct dt{margin-bottom:5px}
  #main .sg-contact-direct dd{font-size:15px}
  #main .mag-article-lead{text-wrap:balance}
+}
+
+/* The first paint stays independent of the deferred scripts. */
+@keyframes sg-veil{0%,63%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes sg-mark{
+ 0%{opacity:0;transform:scale(.94)}
+ 26%,58%{opacity:1;transform:scale(1)}
+ 88%,100%{opacity:0;transform:scale(1.02)}
+}
+@keyframes sg-out{to{opacity:0}}
+@keyframes sg-in{from{opacity:0;transform:translateY(7px)}}
+@media(prefers-reduced-motion:no-preference){
+ html.sg-arrival::before,html.sg-arrival::after{
+  content:"";position:fixed;inset:0;z-index:2147483645;
+  background:#164130;animation:sg-veil 1.38s ease both;
+ }
+ html.sg-arrival::after{
+  background:transparent url("../images/logo.svg") center / clamp(116px,22vw,156px) auto no-repeat;
+  filter:brightness(0) invert(1);animation-name:sg-mark;pointer-events:none;
+ }
+ @view-transition{navigation:auto}
+ .heritage-header{view-transition-name:sg-header}
+ ::view-transition-old(root){animation:sg-out .17s ease-in both}
+ ::view-transition-new(root){animation:sg-in .28s ease-out both}
+ ::view-transition-group(sg-header){animation-duration:.28s}
+ @supports not (view-transition-name:none){
+  .sg-return #main{animation:sg-in .28s ease-out}
+ }
+ .paper-answers details[open]>div{animation:sg-answer .23s ease-out}
+ .ed-frame .ed-pager button:after{transition:background .2s,transform .2s}
+ .ed-frame .ed-pager button[aria-pressed=true]:after{transform:scale(1.18)}
+ :is(.primary-nav,.footer-nav,.paper-tail,.foot-reach) a:active{opacity:.65}
+}
+@media(max-width:760px){
+ .ed-frame .ed-pager button:first-child:after{margin-left:14px}
+ .ed-frame .ed-pager button:last-child:after{margin-right:14px}
+ #main .mag-filter button{min-height:44px}
+ #main .paper-answers summary{line-height:1.55;word-break:keep-all}
+ #main :is(input:not([type=radio],[type=checkbox]),select,textarea){font-size:16px}
 }

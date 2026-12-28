@@ -1,5 +1,24 @@
 (() => {
   "use strict";
+  const root = document.documentElement;
+  if (root.classList.contains("sg-arrival")) {
+    const dismiss = () => {
+      root.classList.remove("sg-arrival");
+      for (const type of ["keydown", "click", "pagehide", "wheel", "touchmove"]) {
+        window.removeEventListener(type, dismiss);
+      }
+    };
+    for (const type of ["keydown", "click", "pagehide", "wheel", "touchmove"]) {
+      window.addEventListener(type, dismiss, {passive: true});
+    }
+    root.addEventListener("animationend", function finish(event) {
+      if (event.animationName !== "sg-veil") return;
+      root.removeEventListener("animationend", finish);
+      dismiss();
+    });
+    setTimeout(dismiss, 1600);
+  }
+
 
   const menuButton = document.querySelector(".menu-toggle");
   const primaryNav = document.querySelector("#primary-nav");

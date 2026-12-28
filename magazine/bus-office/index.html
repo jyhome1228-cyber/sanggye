@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"><link rel="stylesheet" href="../../assets/css/style.css?v=20261215-concept">
-<link rel="stylesheet" href="../../assets/css/editorial-v2.css?v=20261227-qa1"><script src="../../assets/js/main.js?v=motion1228" defer></script><link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg">
+<html lang="ko"><head><meta charset="utf-8">
+<script>
+if (location.protocol === "http:" && /^(www\.)?1977sanggye\.com$/.test(location.hostname)) {
+  location.replace("https://1977sanggye.com" + location.pathname + location.search + location.hash);
+}
+</script>
+<link rel="preload" as="image" href="../../assets/images/logo.svg">
+<script>
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash && location.protocol !== "http:") {
+    const firstVisit = !sessionStorage.getItem("sg-welcome-v2");
+    document.documentElement.classList.add(firstVisit ? "sg-arrival" : "sg-return");
+    sessionStorage.setItem("sg-welcome-v2", "1");
+  }
+} catch (_) {}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"><link rel="stylesheet" href="../../assets/css/style.css?v=20261215-concept">
+<link rel="stylesheet" href="../../assets/css/editorial-v2.css?v=20261227-qa1"><script src="../../assets/js/main.js?v=welcome1228" defer></script><link rel="icon" type="image/svg+xml" href="../../assets/images/logo.svg">
 <title>그때 그 버스는 우리의 사무실이었습니다. | 1977 상계동 화장지</title>
 <meta name="theme-color" content="#164130">
 <meta name="description" content="버스 토큰이 등장한 1977년, 버려진 버스를 사무실로 삼은 창업 이야기. 로고 속 버스가 기억하는 작은 시작.">
@@ -28,7 +44,7 @@
 <script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"그때 그 버스는 우리의 사무실이었습니다.","description":"버스 토큰이 등장한 1977년, 버려진 버스를 사무실로 삼은 창업 이야기. 로고 속 버스가 기억하는 작은 시작.","image":"https://1977sanggye.com/assets/images/magazine-07-share.jpg","inLanguage":"ko-KR","mainEntityOfPage":"https://1977sanggye.com/magazine/bus-office/","author":{"@type":"Organization","name":"1977 상계동 화장지"},"publisher":{"@type":"Organization","name":"1977 상계동 화장지","logo":{"@type":"ImageObject","url":"https://1977sanggye.com/assets/images/logo.svg"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://1977sanggye.com/"},{"@type":"ListItem","position":2,"name":"매거진","item":"https://1977sanggye.com/magazine/"},{"@type":"ListItem","position":3,"name":"그때 그 버스는 우리의 사무실이었습니다.","item":"https://1977sanggye.com/magazine/bus-office/"}]}]}</script>
 <link rel="stylesheet" href="../../assets/css/magazine.css?v=reading1228">
 <link rel="stylesheet" href="../../assets/css/finish-rounding.css?v=20261228-r2">
-<link rel="stylesheet" href="../../assets/css/site-frame.css?v=footer1228">
+<link rel="stylesheet" href="../../assets/css/site-frame.css?v=welcome1228">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>

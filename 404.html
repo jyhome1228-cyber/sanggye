@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+<script>
+if (location.protocol === "http:" && /^(www\.)?1977sanggye\.com$/.test(location.hostname)) {
+  location.replace("https://1977sanggye.com" + location.pathname + location.search + location.hash);
+}
+</script>
+<link rel="preload" as="image" href="/assets/images/logo.svg">
+<script>
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !location.hash && location.protocol !== "http:") {
+    const firstVisit = !sessionStorage.getItem("sg-welcome-v2");
+    document.documentElement.classList.add(firstVisit ? "sg-arrival" : "sg-return");
+    sessionStorage.setItem("sg-welcome-v2", "1");
+  }
+} catch (_) {}
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#164130">
   <meta name="robots" content="noindex,follow">
@@ -12,9 +28,9 @@
   <link rel="stylesheet" href="/assets/css/style.css?v=20261215-concept">
 <link rel="stylesheet" href="/assets/css/editorial-v2.css?v=20261227-qa1">
   <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
-  <script src="/assets/js/main.js?v=20261215-reveal" defer></script>
+  <script src="/assets/js/main.js?v=welcome1228" defer></script>
 <link rel="stylesheet" href="/assets/css/finish-rounding.css?v=20261228-r2">
-<link rel="stylesheet" href="/assets/css/site-frame.css?v=footer1228">
+<link rel="stylesheet" href="/assets/css/site-frame.css?v=welcome1228">
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
