@@ -50,7 +50,7 @@ main .mag-card>a:focus-visible { outline:2px solid #164130; outline-offset:4px; 
 
 /* Final editorial hierarchy: one reading column and consistent photograph width. */
 main.sg-magazine-page .mag-opening{padding:clamp(28px,3.4vw,46px) 0 26px}
-main.sg-magazine-page .mag-opening h1,main.sg-magazine-article .mag-article-heading h1{font-size:clamp(30px,3.2vw,44px);line-height:1.3;color:var(--brand-green);letter-spacing:-.045em}
+main.sg-magazine-page .mag-opening h1,main.sg-magazine-article .mag-article-heading h1{font-size:28px;line-height:1.3;color:var(--brand-green);letter-spacing:-.045em}
 main.sg-magazine-page .mag-opening p{max-width:760px;font-size:16px;line-height:1.8}
 main.sg-magazine-page .mag-grid,main.sg-magazine-article .mag-related .mag-grid{gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px)}
 main.sg-magazine-page .mag-card h2,main.sg-magazine-article .mag-card h2{font-size:clamp(18px,1.55vw,23px);line-height:1.45}
@@ -62,7 +62,7 @@ main.sg-magazine-article .mag-prose section{margin-bottom:36px}
 main.sg-magazine-article .mag-prose h2{font-size:clamp(15.4px,1.4vw,19.6px);font-weight:700;color:var(--brand-green);line-height:1.55;margin-bottom:11px}
 main.sg-magazine-article .mag-prose p{font-size:16px;line-height:1.9;margin-bottom:16px}
 main.sg-magazine-article .mag-list-link{min-height:44px}
-@media(max-width:760px){main.sg-magazine-page .mag-opening h1,main.sg-magazine-article .mag-article-heading h1{font-size:clamp(27px,7vw,36px)}
+@media(max-width:760px){main.sg-magazine-page .mag-opening h1,main.sg-magazine-article .mag-article-heading h1{font-size:22px}
 main.sg-magazine-page .mag-opening p,main.sg-magazine-article .mag-article-lead{font-size:15px}
 main.sg-magazine-page .mag-grid,main.sg-magazine-article .mag-related .mag-grid{grid-template-columns:1fr;gap:26px}
 main.sg-magazine-page .mag-card h2,main.sg-magazine-article .mag-card h2{font-size:18px}
