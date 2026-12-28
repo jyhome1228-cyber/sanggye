@@ -23,7 +23,6 @@ body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--titl
 #main .frame-label{display:block;font:600 11px/1.5 Arial,sans-serif;color:#164130;letter-spacing:.12em;margin:0 0 12px}
 #main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening,.sg-contact-info,.editorial-product-copy,.mag-article-heading,.shop-hero) h1{font-size:var(--title);font-weight:650;line-height:1.32;letter-spacing:-.04em;color:#164130;margin:0 0 12px}
 #main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening .p5-head,.sg-contact-info)>p{margin:0;font-size:var(--copy);line-height:1.8;color:#424a45}
-#main :is(.mag-card-image,.mag-hero img,.p5-photo img,.sg-concept-photo,.sg-concept-photo img,.sg-capsule-art,.sg-phase2-capsule-frame,.final-detail-photo img,.heritage-photo img,.mag-filter button){border-radius:0}
 #main :is(.mag-filter,.sg-phase2-nav){gap:clamp(12px,2vw,30px);padding:0;border-bottom:1px solid #cbd6cf;margin:0 0 26px}
 #main :is(.mag-filter button,.sg-phase2-nav a){min-height:46px;font-size:14px;border-radius:0}
 #main .sg-phase2-nav a:hover{text-decoration:none;box-shadow:inset 0 -2px #164130}
@@ -123,4 +122,11 @@ body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--titl
  #main .archive-chapters .p5-records{gap:34px}
  #main .archive-chapters .p5-record .p5-record-copy{padding:20px 0 24px}
  #main .archive-rail a{min-height:48px}
+}
+
+/* Keep the corners on each photograph, independent of captions and controls. */
+#main{--photo-radius:8px}
+@media(max-width:760px){#main{--photo-radius:6px}}
+#main :is(img:not([src$="logo.svg"],.ed-history>img),.ed-mark,.p5-art,.p5-illustration,.sg-capsule-art,.sg-phase2-capsule-frame,.sg-concept-photo,.sg-status-art,.detail-related-grid figure){
+ border-radius:var(--photo-radius)!important;
 }

@@ -55,6 +55,6 @@ body.edition{--header-height:96px;--ink:#164130;--edge:max(6vw,(100vw - 1344px)/
  .ed-about section{padding:32px 0}
  .ed-mark{aspect-ratio:2}
 }
-.edition #main img{border-radius:0}
+.edition #main .ed-history>img{border-radius:0}
 .edition #main .ed-history p{max-width:490px}
 @media(min-width:761px) and (max-width:980px){.ed-copy{padding-right:15px}.ed-products{grid-template-columns:49% 45%;gap:6%}.ed-products br{display:none}}
