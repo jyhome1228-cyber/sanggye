@@ -67,3 +67,26 @@ main.sg-magazine-page .mag-opening p,main.sg-magazine-article .mag-article-lead{
 main.sg-magazine-page .mag-grid,main.sg-magazine-article .mag-related .mag-grid{grid-template-columns:1fr;gap:26px}
 main.sg-magazine-page .mag-card h2,main.sg-magazine-article .mag-card h2{font-size:18px}
 main.sg-magazine-article .mag-article-heading{padding:25px 0 18px}main.sg-magazine-article .mag-prose h2{font-size:14.7px}main.sg-magazine-article .mag-prose p{font-size:15px}main.sg-magazine-article .mag-prose section{margin-bottom:29px}}
+
+
+/* Keep the lead and image together, with a separate reading column. */
+#main .article-cover{width:var(--frame-width);max-width:1190px;margin:0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(38px,5vw,78px);padding:clamp(42px,4.5vw,72px) 0;border-bottom:1px solid #d7dfda}
+#main .article-cover .mag-article-heading,#main .article-cover .mag-hero{width:100%;max-width:none;margin:0;padding:0}
+#main .article-nav{display:flex;gap:18px;align-items:center;margin:0 0 20px}
+#main .article-nav :is(.mag-back,.mag-category){margin:0;line-height:1.6;font-size:14px}
+#main .article-nav .mag-back{color:#54655a;font-weight:400}
+#main .article-cover h1{margin:0 0 18px;text-wrap:balance;line-height:1.42}
+#main .article-cover .mag-article-lead{line-height:1.8;font-size:var(--copy);color:#424943}
+#main .article-cover .mag-hero img{aspect-ratio:1.65}
+#main .article-cover figcaption{font-size:13px;line-height:1.6;padding-top:10px}
+#main .mag-prose{width:min(720px,var(--frame-width));padding-top:clamp(40px,4vw,60px)}
+#main .mag-prose section{margin-bottom:44px}
+#main .mag-prose h2{margin-bottom:14px}
+@media(max-width:900px){
+ #main .article-cover{width:min(720px,var(--frame-width));grid-template-columns:minmax(0,1fr);gap:24px;padding:26px 0 0;border:0}
+ #main .article-nav{margin-bottom:12px}
+ #main .article-cover h1{margin-bottom:12px}
+ #main .article-cover .mag-hero img{aspect-ratio:16/9}
+ #main .mag-prose{padding-top:32px}
+ #main .mag-prose section{margin-bottom:32px}
+}
