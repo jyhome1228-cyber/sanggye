@@ -65,37 +65,93 @@
   });
 
 
-  // Progressive enhancement: content stays visible without JS, observers or motion permission.
   const motionReduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const animateIn = (item, delay = 0) => {
+    if (motionReduced.matches || !item.animate ||
+        item.matches(":target, :focus-within") || item.querySelector(":target")) return;
+    const effect = item.animate([
+      {opacity: .18, transform: "translateY(14px)"},
+      {opacity: 1, transform: "translateY(0)"}
+    ], {duration: 460, easing: "cubic-bezier(.2,.7,.25,1)", fill: "backwards", delay});
+    effect.id = "sanggye-entry";
+  };
+
+  // Never hide the page while waiting for JS. Skip content already in view.
   if ("IntersectionObserver" in window && !motionReduced.matches) {
-    const targets = document.querySelectorAll(
-      ".heritage-editorial, .identity-bridge, .home-collection, .heritage-band, .home-journal, " +
-      ".collection-opening, .collection-list, .collection-gift-story, " +
-      ".heritage-story-chapter, .heritage-story-identity, .heritage-story-next, " +
-      ".journal-feature, .journal-principles, .journal-design, .journal-motifs"
+    const observer = new IntersectionObserver(entries => {
+      let lastTop = -Infinity, column = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target;
+        observer.unobserve(item);
+        const top = entry.boundingClientRect.top;
+        if (top < 70) continue;
+        column = Math.abs(lastTop - top) < 5 ? column + 1 : 0;
+        lastTop = top;
+        animateIn(item, Math.min(column, 2) * 60);
+      }
+    }, {rootMargin: "0px 0px -12px"});
+    const blocks = document.querySelectorAll(
+      ".ed-history .ed-wrap,.ed-products,.ed-grid a,.ed-about section," +
+      ".p5-chapter,.p5-record,.archive-principles,.p5-art-card,.p5-motif,.p5-timeline,.p5-news," +
+      ".sg-phase2-feature,.editorial-product-story,.editorial-product-heritage,.editorial-product-info,.detail-related-grid," +
+      ".mag-card,.mag-prose section,.purchase-questions,.shop-contact,.sg-inquiry-actions"
     );
-    if (targets.length) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            if (!motionReduced.matches && !entry.target.matches(":focus-within, :target") && !entry.target.querySelector(":target")) {
-              entry.target.classList.add("is-visible");
-            }
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
-      targets.forEach(target => {
-        target.classList.add("reveal-section");
-        observer.observe(target);
+    blocks.forEach(item => {
+      if (item.getBoundingClientRect().top >= innerHeight - 12) observer.observe(item);
+    });
+    motionReduced.addEventListener("change", () => {
+      observer.disconnect();
+      document.getAnimations?.().forEach(a => { if (a.id === "sanggye-entry") a.cancel(); });
+    }, {once: true});
+  }
+
+  const filters = document.querySelector(".mag-filter");
+  if (filters) {
+    let current = filters.querySelector('[aria-pressed="true"]');
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button || button === current) return;
+      current = button;
+      document.querySelectorAll("#mag-grid article:not([hidden])").forEach((card, i) => {
+        if (card.getBoundingClientRect().top < innerHeight) animateIn(card, (i % 3) * 45);
       });
-      motionReduced.addEventListener("change", event => {
-        if (event.matches) {
-          targets.forEach(target => target.classList.remove("is-visible"));
-          observer.disconnect();
-        }
-      }, { once: true });
+    });
+  }
+
+  const frame = document.querySelector(".ed-frame");
+  if (frame) {
+    const pager = frame.querySelector(".ed-pager");
+    const photos = frame.querySelectorAll("img");
+    const dots = pager.querySelectorAll("button");
+    let current = 0, start = null;
+    function selectPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      photos.forEach((photo, i) => photo.setAttribute("aria-hidden", String(i !== current)));
+      dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === current)));
     }
+    pager.hidden = false;
+    dots.forEach((button, i) => {
+      button.addEventListener("click", () => selectPhoto(i));
+    });
+    frame.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      selectPhoto(current + (event.key === "ArrowRight" ? 1 : -1));
+      dots[current].focus({preventScroll: true});
+    });
+    frame.addEventListener("pointerdown", e => {
+      if (!e.isPrimary || e.button !== 0 || pager.contains(e.target)) return;
+      start = e;
+      frame.setPointerCapture(e.pointerId);
+    });
+    frame.addEventListener("pointercancel", () => { start = null; });
+    frame.addEventListener("pointerup", e => {
+      if (!start || start.pointerId !== e.pointerId) return;
+      const dx = e.clientX - start.clientX, dy = e.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) selectPhoto(current + (dx < 0 ? 1 : -1));
+    });
   }
 
   const carousel = document.querySelector(".home-carousel");

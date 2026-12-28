@@ -70,3 +70,57 @@ body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--titl
  #main .sg-inquiry-heading h2{font-size:18px}
  #main .sg-type-grid label{gap:6px;padding:9px 6px}
 }
+
+/* A fixed image footprint keeps the controls still as the photographs dissolve. */
+.ed-frame{touch-action:pan-y pinch-zoom;isolation:isolate;user-select:none}
+.ed-frame>img{display:block;pointer-events:none}
+.ed-frame>img:nth-of-type(2){position:absolute;inset:0;height:100%;z-index:0}
+.ed-frame>img[aria-hidden=true]{opacity:0}
+.ed-frame>img:first-of-type[aria-hidden=true]{opacity:1}
+.ed-frame .ed-pager{z-index:1}
+@media (prefers-reduced-motion:no-preference){
+ .ed-frame>img:nth-of-type(2){transition:opacity .42s ease-in-out}
+ .ed-pager button,.mag-filter button,.sg-type-grid label,.sg-inquiry-actions button,.ed-list a{transition:background-color .2s,color .2s,border-color .2s}
+ .ed-list a:after{transition:transform .26s ease}
+ .ed-grid img,.mag-card-image{transition:opacity .24s ease,transform .32s ease}
+ .ed-link{transition:color .22s,border-color .22s}
+ .ed-pager button:active,.mag-filter button:active,.sg-inquiry-actions button:active{transform:scale(.97)}
+ .question-list details[open] .question-answer{animation:sg-answer .25s ease-out}
+}
+@keyframes sg-answer{from{opacity:.4;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .ed-frame{cursor:grab}
+ .ed-frame:active{cursor:grabbing}
+ .ed-list a:hover:after{transform:translateX(4px) rotate(45deg)}
+ #main :is(.ed-grid a,.mag-card a):hover img{transform:translateY(-3px);opacity:.93}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ #main *,#primary-nav a:after{transition:none!important;animation:none!important}
+}
+
+/* Two dots with generous touch targets, outside the photograph. */
+.ed-frame .ed-pager:not([hidden]){position:static;background:transparent;justify-content:center;gap:0;height:48px;padding-top:8px}
+.ed-frame>img:nth-of-type(2){height:calc(100% - 48px)}
+.ed-frame .ed-pager button{display:grid;place-items:center;width:32px;height:44px;background:transparent;border:0;padding:0}
+.ed-frame .ed-pager button:after{content:"";width:8px;height:8px;border-radius:50%;background:#bdc9c2;transition:background .18s}
+.ed-frame .ed-pager button[aria-pressed=true]:after,.ed-frame .ed-pager button:hover:after{background:#164130}
+#main .archive-chapters #scenes .p5-head{margin-bottom:36px}
+#main .archive-chapters .p5-records{gap:clamp(20px,2vw,32px)}
+#main .archive-chapters .p5-record .p5-record-copy{padding:24px 0 26px}
+#main .p5-record-copy h3{font-size:18px;line-height:1.5;margin:0 0 12px}
+#main .p5-record-copy p{font-size:15px;line-height:1.85;margin:0}
+#main .archive-chapters .p5-copy h2{margin-bottom:22px}
+#main .archive-chapters .p5-copy p+p{margin-top:18px}
+#main .archive-rail a{min-height:50px;font-size:14px}
+#main .archive-chapters>section[id]{scroll-margin-top:26px}
+@media(max-width:1050px){
+ #main .archive-chapters>section[id]{scroll-margin-top:calc(var(--archive-nav-height) + 18px)}
+}
+@media(max-width:760px){
+ .ed-cover{gap:14px}
+ #main .archive-chapters #scenes .p5-head{margin-bottom:26px}
+ #main .archive-chapters .p5-records{gap:34px}
+ #main .archive-chapters .p5-record .p5-record-copy{padding:20px 0 24px}
+ #main .archive-rail a{min-height:48px}
+}

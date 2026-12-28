@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <link rel="stylesheet" href="./assets/css/style.css?v=20261215-concept">
-<link rel="stylesheet" href="./assets/css/editorial-v2.css?v=20261227-qa1"><script src="./assets/js/main.js?v=20261215-reveal" defer></script>
+<link rel="stylesheet" href="./assets/css/editorial-v2.css?v=20261227-qa1"><script src="./assets/js/main.js?v=motion1228" defer></script>
 <link rel="icon" type="image/svg+xml" href="./assets/images/logo.svg">
 <title>1977 상계동 화장지 | 1977년의 진심을, 2027년의 일상에</title>
 <meta name="theme-color" content="#164130">
@@ -45,7 +45,7 @@
 
 <link rel="stylesheet" href="./assets/css/finish-rounding.css?v=20261228-r2">
 <link rel="stylesheet" href="./assets/css/sanggye-edition.css?v=2">
-<link rel="stylesheet" href="./assets/css/site-frame.css?v=1228a">
+<link rel="stylesheet" href="./assets/css/site-frame.css?v=motion1228">
 </head>
 <body class="edition">
 <div id="sanggye-intro" class="sanggye-intro" aria-hidden="true" hidden><img src="./assets/images/logo.svg" width="180" height="204" alt="" fetchpriority="high"></div>
@@ -65,26 +65,27 @@
 <header class="site-header heritage-header"><div class="header-inner"><a class="brand" href="./" aria-label="1977 상계동 화장지 홈"><img class="brand-logo" src="./assets/images/logo.svg" alt="1977 상계동 화장지" width="132" height="150"></a><nav id="primary-nav" class="primary-nav" aria-label="주요 메뉴"><a href="./story/">브랜드 소개</a><a href="./archive/">상계동 기록</a><a href="./products/">제품 안내</a><a href="./magazine/">매거진</a><a href="./contact/">문의</a></nav></div></header>
 <main id="main" tabindex="-1">
 <section class="ed-wrap ed-cover" id="hero-slides" aria-label="상계동 화장지">
- <div class="ed-copy"><span class="ed-label">SANGGYE TISSUE &nbsp; · &nbsp; SINCE 1977</span>
+ <div class="ed-copy">
  <h1>1977 상계동 화장지</h1>
  <p>서울 상계동 배추밭 옆 작은 공장에서 시작해<br>오늘, 우리 집 선반 위에 놓이기까지.</p>
  <a class="ed-link" href="./story/">브랜드 소개</a>
  </div>
- <div class="ed-frame" aria-label="제품 디자인 시안">
- <img src="./assets/images/magazine/magazine-04.webp" alt="바구니 옆에 놓인 상계동 화장지 디자인 시안" fetchpriority="high">
- <div class="ed-pager" hidden><button aria-label="이전 사진">‹</button><span aria-live="polite">01 / 02</span><button aria-label="다음 사진">›</button></div>
+ <div class="ed-frame" role="group" aria-label="제품 디자인 시안">
+ <img src="./assets/images/magazine/magazine-04.webp" alt="바구니 옆에 놓인 상계동 화장지 디자인 시안" fetchpriority="high" draggable="false">
+ <img src="./assets/images/magazine/magazine-03.webp" alt="나무 선반 위 상계동 화장지 디자인 시안" aria-hidden="true" draggable="false" fetchpriority="low">
+ <div class="ed-pager" hidden><button type="button" aria-label="첫 번째 사진" aria-pressed="true"></button><button type="button" aria-label="두 번째 사진" aria-pressed="false"></button></div>
  </div>
 </section>
 <section class="ed-history" id="origin-heading">
  <img src="./assets/images/magazine/magazine-08.webp" alt="배추밭 옆에 세워진 버스, 창업 당시 풍경 재현" loading="lazy">
- <div class="ed-wrap"><span class="ed-label">1977 — 2027</span>
+ <div class="ed-wrap">
  <h2>우리의 첫 사무실은<br>버스 한 대였습니다.</h2>
  <p>버려진 버스에 책상을 들이고, 배추밭 한편에 기계를 놓았습니다.<br>2027년, 태평제지는 상계동에서 첫 화장지를 만든 지 50년을 맞습니다.</p>
  <a class="ed-link" href="./archive/#history">상계동 기록 읽기</a></div>
 </section>
 <section class="ed-wrap ed-products" id="collection-heading">
  <img src="./assets/images/magazine/magazine-03.webp" alt="나무 선반 위 짙은 녹색 포장의 상계동 화장지 디자인 시안" loading="lazy">
- <div><span class="ed-label">COLLECTION</span><h2>한 롤에 담은 상계동</h2>
+ <div><h2>한 롤에 담은 상계동</h2>
  <p>매일 쓰는 한 롤부터 새집에 건네는 선물까지. <br>상계동의 풍경을 담아 준비 중인 제품을 소개합니다.</p>
  <div class="ed-list"><a href="./products/detail/">두루마리 화장지</a><a href="./products/#gift">집들이 선물</a><a href="./products/#time-capsule">50주년 타임캡슐</a></div></div>
 </section>
@@ -94,19 +95,7 @@
 <a href="./magazine/bus-office/"><img src="./assets/images/magazine/magazine-07.webp" alt="" loading="lazy"><span>창업 이야기</span><h3>버스 창가에 놓인 작은 책상</h3></a>
 <a href="./magazine/making-tissue/"><img src="./assets/images/magazine/magazine-05.webp" alt="" loading="lazy"><span>만드는 사람들</span><h3>매일 쓰는 물건일수록, 정직하게</h3></a>
 </div></section>
-<script>
-(()=>{
- const panel=document.querySelector('.ed-frame'), img=panel.querySelector('img'), controls=panel.querySelector('.ed-pager');
- const original=[img.src,img.alt], second=[img.src.replace('04.webp','03.webp'),'나무 선반 위 상계동 화장지 디자인 시안'];
- let index=0;
- controls.hidden=false;
- controls.querySelectorAll('button').forEach(button=>button.onclick=()=>{
- index=1-index;
- [img.src,img.alt]=index?second:original;
- controls.querySelector('span').textContent=index?'02 / 02':'01 / 02';
- });
-})();
-</script></main>
+</main>
 <footer class="site-footer heritage-footer"><div class="footer-main"><div class="footer-identity"><a class="brand brand-footer" href="./"><img class="brand-logo" src="./assets/images/logo.svg" alt="1977 상계동 화장지" width="52" height="59"></a><div><p class="footer-tagline">1977년의 진심을,<br>2027년의 일상에.</p><p class="footer-company">태평제지</p></div></div><nav class="footer-nav" aria-label="하단 메뉴"><a href="./story/">브랜드 소개</a><a href="./archive/">상계동 기록</a><a href="./products/">제품 안내</a><a href="./magazine/">매거진</a><a href="./contact/">문의</a></nav></div><div class="footer-business"><p><span>태평제지(주)</span><span>대표이사 이정욱</span><span>사업자등록번호 132-81-58657</span></p><address>경기도 이천시 마장면 마도로 223번길 22</address><p><a href="tel:0315950797">031-595-0797</a><a href="mailto:contact@blondy.co.kr">contact@blondy.co.kr</a><a href="https://tp1977.com/" target="_blank" rel="noopener noreferrer">태평제지 공식 홈페이지<span class="sr-only"> (새 창)</span></a></p></div>
 <div class="footer-bottom"><span>1977 상계동 화장지</span><span>© <span data-year>2026</span> 1977 SANGGYE. All rights reserved.</span></div></footer>
 
