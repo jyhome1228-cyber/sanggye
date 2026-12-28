@@ -3,7 +3,7 @@
   const root = document.documentElement;
   if (root.classList.contains("sg-arrival")) {
     const dismiss = () => {
-      root.classList.remove("sg-arrival");
+      root.classList.remove("sg-arrival", "sg-ready");
       for (const type of ["keydown", "click", "pagehide", "wheel", "touchmove"]) {
         window.removeEventListener(type, dismiss);
       }
@@ -16,7 +16,15 @@
       root.removeEventListener("animationend", finish);
       dismiss();
     });
-    setTimeout(dismiss, 1600);
+    // Start only once the mark can be painted. Never strand a visitor on the veil.
+    const logo = document.querySelector(".brand-logo");
+    const reveal = () => requestAnimationFrame(() => {
+      if (root.classList.contains("sg-arrival")) root.classList.add("sg-ready");
+    });
+    if (!logo) dismiss();
+    else if (logo.decode) logo.decode().then(reveal, dismiss);
+    else reveal();
+    setTimeout(dismiss, 4200);
   }
 
 

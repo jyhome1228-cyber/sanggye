@@ -203,12 +203,15 @@ body .site-footer.heritage-footer{background:#f7f9f7;color:#164130;padding:0;bor
 @media(prefers-reduced-motion:no-preference){
  html.sg-arrival::before,html.sg-arrival::after{
   content:"";position:fixed;inset:0;z-index:2147483645;
-  background:#164130;animation:sg-veil 1.38s ease both;
+  background:#164130;animation:sg-safety 4.4s steps(1,end) forwards;
  }
  html.sg-arrival::after{
   background:transparent url("../images/logo.svg") center / clamp(116px,22vw,156px) auto no-repeat;
-  filter:brightness(0) invert(1);animation-name:sg-mark;pointer-events:none;
+  filter:brightness(0) invert(1);pointer-events:none;opacity:0;
  }
+ @keyframes sg-safety{to{visibility:hidden;opacity:0}}
+ html.sg-arrival.sg-ready::before{animation:sg-veil 1.38s ease both}
+ html.sg-arrival.sg-ready::after{animation:sg-mark 1.38s ease both}
  @view-transition{navigation:auto}
  .heritage-header{view-transition-name:sg-header}
  ::view-transition-old(root){animation:sg-out .17s ease-in both}
