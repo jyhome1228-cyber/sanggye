@@ -1,5 +1,5 @@
-/* Shared finish: consistent 12px corner radius for media, contained panels and interactive controls. Full-width brand bands, header, footer and logos retain their geometry. */
-:root{--sg-radius:12px}
+/* Shared finish: consistent 6px corner radius for media, contained panels and interactive controls. Full-width brand bands, header, footer and logos retain their geometry. */
+:root{--sg-radius:6px}
 main img:not(.brand-logo){border-radius:var(--sg-radius)}
 main :is(.sg-capsule-art,.sg-phase2-card-art,.sg-concept-photo,.sg-phase2-capsule-frame,.sg-status-art,.p5-art,.p5-illustration,.p5-band,.p5-timeline article,.sg-catalog-release,.product-release,.product-release-note,.page-status,.detail-related-grid figure,.identity-bridge-motifs figure,.question-list details,.sg-phase2-options>div){border-radius:var(--sg-radius)!important}
 main :is(.sg-phase2-card-art,.sg-capsule-art,.sg-status-art,.p5-art,.detail-related-grid figure){overflow:hidden}
