@@ -1,0 +1,72 @@
+/* Only the inner row owns the page margins. */
+:root{--header-height:96px;--frame-width:min(88%,1344px)}
+body .site-header.heritage-header{top:0;padding:0;border:0;background:#164130}
+body .site-header.heritage-header .header-inner{width:var(--frame-width);margin:auto;max-width:none;display:flex;flex-flow:row nowrap;justify-content:space-between;align-items:center;padding:10px 0;gap:0}
+body .site-header.heritage-header .brand-logo{height:76px;width:auto}
+body .site-header.heritage-header .primary-nav{display:flex;flex-flow:row nowrap;flex:none;width:max-content;gap:clamp(24px,3vw,46px)}
+body .site-header.heritage-header .primary-nav a{font-size:15px;white-space:nowrap}
+@media(max-width:760px){
+ :root{--header-height:120px;--frame-width:89.2%}
+ body .site-header.heritage-header{top:-70px}
+ body .site-header.heritage-header .header-inner{flex-direction:column;padding:8px 0 2px}
+ body .site-header.heritage-header .brand-logo{height:66px}
+ body .site-header.heritage-header .primary-nav{width:100%;gap:0;justify-content:space-between}
+ body .site-header.heritage-header .primary-nav a{font-size:clamp(12px,3.55vw,15px);min-height:44px}
+}
+
+/* Align page openings and content with the masthead. */
+body:not(.edition) #main{--layout-width:var(--frame-width);--opening:48px;--title:28px;--copy:16px;word-break:keep-all;overflow-wrap:anywhere}
+#main.p5-archive{width:var(--frame-width)}
+#main :is(.p5-archive-opening,.sg-contact-layout,.sg-catalog-section,.mag-opening){padding-top:var(--opening)}
+#main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening .p5-head){display:block;margin-bottom:0;padding-bottom:20px}
+#main .p5-archive-opening{padding-bottom:6px}
+#main .frame-label{display:block;font:600 11px/1.5 Arial,sans-serif;color:#164130;letter-spacing:.12em;margin:0 0 12px}
+#main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening,.sg-contact-info,.editorial-product-copy,.mag-article-heading,.shop-hero) h1{font-size:var(--title);font-weight:650;line-height:1.32;letter-spacing:-.04em;color:#164130;margin:0 0 12px}
+#main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening .p5-head,.sg-contact-info)>p{margin:0;font-size:var(--copy);line-height:1.8;color:#424a45}
+#main :is(.mag-card-image,.mag-hero img,.p5-photo img,.sg-concept-photo,.sg-concept-photo img,.sg-capsule-art,.sg-phase2-capsule-frame,.final-detail-photo img,.heritage-photo img,.mag-filter button){border-radius:0}
+#main :is(.mag-filter,.sg-phase2-nav){gap:clamp(12px,2vw,30px);padding:0;border-bottom:1px solid #cbd6cf;margin:0 0 26px}
+#main :is(.mag-filter button,.sg-phase2-nav a){min-height:46px;font-size:14px;border-radius:0}
+#main .sg-phase2-nav a:hover{text-decoration:none;box-shadow:inset 0 -2px #164130}
+#main .sg-product-grid{padding-top:0}
+#main .sg-product-grid .sg-phase2-feature{scroll-margin-top:6px}
+#main .sg-product-grid .sg-phase2-feature:target h2{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+#main .sg-product-grid .sg-phase2-copy h2{font-size:clamp(18px,1.6vw,22px);color:#164130}
+#main .sg-product-grid .sg-phase2-copy .text-link{min-height:40px;align-self:flex-start}
+#main .sg-product-grid .sg-phase2-copy .sg-phase2-disclaimer{font-size:13px;line-height:1.65}
+#main .sg-product-grid .sg-phase2-copy .sg-phase2-options{gap:10px}
+#main .mag-grid{gap:42px clamp(16px,2vw,32px)}
+#main .mag-card-info{padding-top:17px}
+#main .mag-card h2{font-size:clamp(17px,1.4vw,20px);line-height:1.42;letter-spacing:-.035em}
+#main .mag-card a:hover h2{color:#164130;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#main .mag-summary{font-size:14px;line-height:1.75;color:#505852}
+#main .mag-prose{max-width:720px}
+#main .mag-prose p{font-size:var(--copy);line-height:1.95}
+#main .mag-prose h2{font-size:clamp(18px,1.6vw,21px);color:#164130}
+#main .mag-article-heading h1{margin-top:8px}
+#main .archive-rail a[aria-current=location]{color:#164130;background:#edf4ef;border-radius:0}
+#main .archive-rail a{transition:background .15s ease}
+#main .archive-rail a:hover{background:#f4f7f5}
+#main .archive-chapters .p5-copy h2{font-size:clamp(20px,1.75vw,24px);letter-spacing:-.035em}
+#main .sg-contact-direct>div{display:grid;grid-template-columns:76px 1fr;align-items:center;padding:16px 0}
+#main .sg-contact-direct dt{font-size:13px;margin:0}
+#main .sg-inquiry-heading h2{font-size:20px;color:#164130}
+#main .sg-inquiry-form :is(input:not([type=checkbox],[type=radio]),select,textarea,.sg-type-grid label,button){border-radius:3px}
+#main .sg-inquiry-form :is(input,select,textarea):focus-visible{outline:2px solid #164130;outline-offset:2px}
+#main .sg-inquiry-form .sg-type-grid label:has(:checked){background:#edf4ef}
+#main .sg-inquiry-form button{border-radius:0;min-height:48px}
+@media(max-width:760px){
+ body:not(.edition) #main{--opening:28px;--title:22px;--copy:15px}
+ #main .frame-label{margin-bottom:8px;font-size:10px}
+ #main :is(.mag-opening,.sg-catalog-heading,.p5-archive-opening .p5-head){padding-bottom:12px}
+ #main :is(.mag-filter,.sg-phase2-nav){margin-bottom:18px;gap:clamp(10px,3vw,18px)}
+ #main .sg-phase2-nav{justify-content:space-between}
+ #main .sg-phase2-nav a{font-size:clamp(12px,3.55vw,14px)}
+ #main .mag-grid{grid-template-columns:1fr;gap:32px}
+ #main .mag-card-info{padding-top:12px}
+ #main .mag-card h2{font-size:18px}
+ #main .sg-contact-direct>div{padding:10px 0}
+ #main .sg-contact-direct dd{font-size:15px}
+ #main .sg-inquiry-form :is(input,select,textarea){font-size:16px}
+ #main .sg-inquiry-heading h2{font-size:18px}
+ #main .sg-type-grid label{gap:6px;padding:9px 6px}
+}
