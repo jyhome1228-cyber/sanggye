@@ -11,8 +11,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://jyhome1228-cyber.github.io/sanggye/'
-PAGES = ['index.html', 'story/index.html', 'products/index.html',
+BASE = 'https://1977sanggye.com/'
+PAGES = ['tv/index.html', 'challenge/index.html', 'lab/index.html', 'index.html', 'story/index.html', 'products/index.html',
          'products/detail/index.html', 'archive/index.html', 'shop/index.html',
          'contact/index.html', 'magazine/index.html',
          'magazine/sanggye-1977/index.html', 'magazine/bus-office/index.html',
